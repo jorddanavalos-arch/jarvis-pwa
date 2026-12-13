@@ -5,7 +5,7 @@
  * ============================================================================
  */
 
-const CACHE_VERSION = 'jarvis-hud-pwa-v3.0.0';
+const CACHE_VERSION = 'jarvis-hud-pwa-v3.1.0';
 const STATIC_CACHE = `static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -13,7 +13,8 @@ const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon.svg'
 ];
 
 // Librerías externas necesarias para que Excel y el diseño funcionen offline
