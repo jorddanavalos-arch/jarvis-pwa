@@ -277,7 +277,7 @@
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2">
           <span class="hud-title-block text-sm">GESTOR JARVIS</span>
-          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 border" style="border-color: var(--hud-line-strong);">PWA v3.0</span>
+          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 border" style="border-color: var(--hud-line-strong);">PWA v3.1.0</span>
         </div>
         <p id="sidebar-office-label" class="font-mono text-[10px] uppercase tracking-wider mt-1 truncate" style="color: var(--hud-grey);">
           OFICINA LOURDES · E. RIVAS
@@ -445,7 +445,42 @@
       <!-- [01] VISTA: PANEL OPERATIVO E INDICADORES -->
       <section id="view-dashboard" class="space-y-5 animate-hud">
         <!-- Tarjetas KPI Principales (100% Personalizables y Reordenables desde [09] Ajustes) -->
-        <div id="dashboard-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5"></div>
+        <div id="dashboard-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+
+        <div class="hud-panel-strong hud-cut-md p-3 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2" style="border-color: var(--hud-line);">
+            <div>
+              <span class="font-mono text-[9px] font-bold uppercase px-2 py-0.5 bg-amber-500/15 text-amber-300 border border-amber-500/40">COMISIÓN SEMANAL</span>
+              <h3 class="font-hud text-sm sm:text-base font-bold uppercase tracking-wider inline-block ml-1">TRAMOS Y PROGRESO</h3>
+            </div>
+            <button type="button" onclick="document.getElementById('commission-excel-input').click()" class="h-8 px-3 border font-mono text-[10px] font-bold uppercase hover:bg-white hover:text-black" style="border-color: var(--hud-line-strong);">
+              IMPORTAR EXCEL
+            </button>
+            <input id="commission-excel-input" type="file" accept=".xlsx,.xlsm,.xls,.csv" onchange="handleExcelIndicatorsImport(event)" class="hidden" />
+          </div>
+          <div id="commission-summary" class="grid grid-cols-3 gap-2 font-mono text-center"></div>
+          <div id="commission-award-summary" class="grid grid-cols-2 gap-2 max-w-md ml-auto"></div>
+          <details id="commission-data-details" class="border-t pt-2" style="border-color: var(--hud-line);">
+            <summary class="cursor-pointer font-mono text-[10px] font-bold uppercase tracking-wide py-1">CAPTURAR / CORREGIR DATOS DE COMISIÓN</summary>
+            <p class="font-mono text-[9px] my-2" style="color: var(--hud-grey);">EFICIENCIA USA LAS 4 SEMANAS (REQUERIDO Y COBRANZA). PASE 120 Y REGRESOS USAN SUS MONTOS ACUMULADOS.</p>
+            <div id="commission-week-inputs" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">
+              <label class="font-mono text-[9px] uppercase">Cartera inicial
+                <input id="commission-initial-portfolio" type="number" min="0" step="0.01" onchange="updateCommissionValue('initialPortfolio', this.value)" class="hud-field w-full h-8 px-2 mt-1 text-xs" />
+              </label>
+              <label class="font-mono text-[9px] uppercase">Regreso total
+                <input id="commission-total-returns" type="number" min="0" step="0.01" onchange="updateCommissionValue('totalReturns', this.value)" class="hud-field w-full h-8 px-2 mt-1 text-xs" />
+              </label>
+              <label class="font-mono text-[9px] uppercase">Cartera 120
+                <input id="commission-portfolio-120" type="number" min="0" step="0.01" onchange="updateCommissionValue('portfolio120', this.value)" class="hud-field w-full h-8 px-2 mt-1 text-xs" />
+              </label>
+              <label class="font-mono text-[9px] uppercase">Pase 120 actual
+                <input id="commission-pass-120" type="number" min="0" step="0.01" onchange="updateCommissionValue('passAmount', this.value)" class="hud-field w-full h-8 px-2 mt-1 text-xs" />
+              </label>
+            </div>
+            <p class="font-mono text-[9px] mt-2" style="color: var(--hud-grey);">IMPORTACIÓN EXCEL: columnas reconocidas “Semana”, “Requerido”, “Cobranza”, “Cartera inicial”, “Regreso total”, “Cartera 120” y “Pase 120”.</p>
+          </details>
+        </div>
 
         <!-- Módulo de Indicadores Operativos / Institucionales (Reemplazables, Reordenables y Editables) -->
         <div class="hud-panel-strong hud-cut-md p-4 sm:p-5 space-y-3">
@@ -453,6 +488,7 @@
             <div>
               <span class="font-mono text-[9.5px] font-bold px-2 py-0.5 bg-sky-500/20 text-sky-400 border border-sky-500/40">INDICADORES PERSONALIZADOS</span>
               <h3 class="font-hud text-base font-bold uppercase tracking-wider inline-block ml-1.5">TABLERO DE INDICADORES Y CONTROL DIARIO</h3>
+              <span id="dashboard-current-date" class="block font-mono text-[10px] mt-1" style="color: var(--hud-grey);"></span>
               <p id="ind-source-tag" class="font-mono text-[10px] mt-0.5" style="color: var(--hud-grey);">ESTADO: INICIALIZADO EN CERO · PERSONALIZABLE EN [09] AJUSTES</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -882,7 +918,7 @@
           </div>
 
           <!-- 4 Sub-pestañas compactas dentro de [09] Ajustes -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-[11px]">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 font-mono text-[11px]">
             <button type="button" onclick="switchSettingsSubTab('kpis')" data-stab="kpis" class="settings-sub-tab active py-2 px-3 uppercase text-left flex items-center justify-between">
               <span>[A] KPIs e Indicadores</span>
               <span>↕</span>
@@ -895,7 +931,7 @@
               <span>[C] General, PIN y Sync</span>
               <span>⚙</span>
             </button>
-            <button type="button" onclick="switchSettingsSubTab('github')" data-stab="github" class="settings-sub-tab py-2 px-3 uppercase text-left flex items-center justify-between">
+            <button type="button" onclick="switchSettingsSubTab('github')" data-stab="github" class="hidden settings-sub-tab py-2 px-3 uppercase text-left flex items-center justify-between" aria-hidden="true">
               <span>[D] Conexión GitHub</span>
               <span>⑂</span>
             </button>
@@ -943,7 +979,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <span id="settings-total-commission-badge" class="font-mono text-[11px] font-bold px-2.5 py-1 bg-emerald-500/15 text-emerald-400 border border-emerald-500/40">
-                  COMISIÓN ESTIMADA: $0.00
+                  COMISIÓN SEGMENTOS: $0.00
                 </span>
                 <button type="button" onclick="addCustomSegment()" class="h-8 px-3 bg-white text-black hover:bg-slate-200 font-hud text-xs font-bold uppercase tracking-wider hud-cut-sm">
                   + AGREGAR SEGMENTO
@@ -1035,6 +1071,14 @@
               </div>
             </div>
 
+            <details class="pt-2 border-t" style="border-color: var(--hud-line);">
+              <summary class="cursor-pointer flex items-center justify-between gap-2 text-[10px] font-bold uppercase">
+                DIAGNÓSTICO PWA
+                <button type="button" onclick="event.preventDefault(); runFullSystemAudit()" class="underline text-emerald-400">RE-AUDITAR</button>
+              </summary>
+              <div data-system-audit-results class="space-y-1.5 max-h-44 overflow-y-auto mt-2"></div>
+            </details>
+
             <div class="pt-2.5 border-t space-y-2" style="border-color: var(--hud-line);">
               <span class="block text-[9.5px] uppercase" style="color: var(--hud-grey);">ARCHIVOS EXCEL Y RESPALDO LOCAL</span>
               <div class="flex flex-wrap gap-1.5">
@@ -1058,7 +1102,7 @@
         </div>
 
         <!-- SUB-PESTAÑA [D]: CONEXIÓN GITHUB, ARCHIVOS DE DESPLIEGUE Y AUDITORÍA -->
-        <div id="stab-panel-github" class="hidden space-y-4">
+        <div id="stab-panel-github" class="hidden space-y-4" aria-hidden="true">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <!-- Formulario de Conexión GitHub -->
             <div class="lg:col-span-5 hud-panel-strong hud-cut-md p-4 space-y-3 font-mono text-xs">
@@ -1113,7 +1157,7 @@
                   <span class="text-[9.5px] font-bold uppercase" style="color: var(--hud-grey);">DIAGNÓSTICO PWA</span>
                   <button type="button" onclick="runFullSystemAudit()" class="text-[9.5px] underline uppercase text-emerald-400">RE-AUDITAR</button>
                 </div>
-                <div id="system-audit-results" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
+                <div data-system-audit-results class="space-y-1.5 max-h-44 overflow-y-auto"></div>
               </div>
             </div>
 
@@ -1122,7 +1166,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2" style="border-color: var(--hud-line);">
                 <div>
                   <h4 class="font-hud text-sm sm:text-base font-bold uppercase tracking-wider">ARCHIVOS LISTOS PARA SUBIR A GITHUB</h4>
-                  <p class="font-mono text-[10px]" style="color: var(--hud-grey);">DESCARGA LOS 4 ARCHIVOS RAÍZ DE LA PWA (Y CODE.GS PARA GOOGLE SHEETS).</p>
+                  <p class="font-mono text-[10px]" style="color: var(--hud-grey);">DESCARGA LOS 5 ARCHIVOS RAÍZ DE LA PWA (Y CODE.GS PARA GOOGLE SHEETS).</p>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                   <button onclick="downloadCurrentHtml()" class="h-8 px-3 bg-white text-black hover:bg-slate-200 font-hud text-xs font-bold uppercase tracking-wider hud-cut-sm">
@@ -1131,14 +1175,17 @@
                   <button onclick="downloadGithubFile('manifest.json')" class="h-8 px-2.5 border font-mono text-[10px] font-bold hover:bg-white hover:text-black" style="border-color: var(--hud-line-strong);">
                     2. MANIFEST.JSON
                   </button>
+                  <button onclick="downloadGithubFile('icon.svg')" class="h-8 px-2.5 border font-mono text-[10px] font-bold hover:bg-white hover:text-black" style="border-color: var(--hud-line-strong);">
+                    3. ICON.SVG
+                  </button>
                   <button onclick="downloadGithubFile('sw.js')" class="h-8 px-2.5 border font-mono text-[10px] font-bold hover:bg-white hover:text-black" style="border-color: var(--hud-line-strong);">
-                    3. SW.JS
+                    4. SW.JS
                   </button>
                   <button onclick="downloadGithubFile('README.md')" class="h-8 px-2.5 border font-mono text-[10px] font-bold hover:bg-white hover:text-black" style="border-color: var(--hud-line-strong);">
-                    4. README.MD
+                    5. README.MD
                   </button>
                   <button onclick="downloadGithubFile('Code.gs')" class="h-8 px-2.5 border border-sky-500/60 text-sky-400 font-mono text-[10px] font-bold hover:bg-sky-500 hover:text-black">
-                    5. CODE.GS
+                    6. CODE.GS
                   </button>
                 </div>
               </div>
@@ -1162,31 +1209,35 @@
     </main>
   </div>
 
+  <div id="mobile-more-menu" class="hidden lg:hidden fixed bottom-20 inset-x-2 z-40 hud-panel-strong hud-cut-md p-2 grid grid-cols-2 gap-1.5 shadow-2xl" aria-label="Más secciones">
+    <button onclick="switchView('dossier')" data-nav="dossier" class="mob-nav-btn py-2 font-hud text-xs font-bold uppercase">EXPEDIENTE</button>
+    <button onclick="switchView('promises')" data-nav="promises" class="mob-nav-btn py-2 font-hud text-xs font-bold uppercase">PROMESAS</button>
+    <button onclick="switchView('tools')" data-nav="tools" class="mob-nav-btn py-2 font-hud text-xs font-bold uppercase">NORMALIZACIÓN</button>
+    <button onclick="switchView('logbook')" data-nav="logbook" class="mob-nav-btn py-2 font-hud text-xs font-bold uppercase">BITÁCORA</button>
+    <button onclick="switchView('system')" data-nav="system" class="mob-nav-btn col-span-2 py-2 font-hud text-xs font-bold uppercase">AJUSTES</button>
+  </div>
+
   <!-- BARRA INFERIOR DE PULGAR HUD (MÓVIL) -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 border-t px-1 pt-1.5 safe-bottom z-30 grid grid-cols-6 gap-1" style="background-color: var(--bg-void); border-color: var(--hud-line-strong);">
-    <button onclick="switchView('dashboard')" data-nav="dashboard" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 font-hud text-[11px] font-bold uppercase tracking-wider">
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 border-t px-1 pt-1.5 safe-bottom z-30 grid grid-cols-5 gap-1" style="background-color: var(--bg-void); border-color: var(--hud-line-strong);">
+    <button onclick="switchView('dashboard')" data-nav="dashboard" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 font-hud text-[10px] font-bold uppercase tracking-wider">
       <span>[01]</span>
       <span>PANEL</span>
     </button>
-    <button onclick="switchView('portfolio')" data-nav="portfolio" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 font-hud text-[11px] font-bold uppercase tracking-wider">
+    <button onclick="switchView('portfolio')" data-nav="portfolio" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 font-hud text-[10px] font-bold uppercase tracking-wider">
       <span>[02]</span>
       <span>CARTERA</span>
     </button>
-    <button onclick="switchView('dossier')" data-nav="dossier" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 font-hud text-[11px] font-bold uppercase tracking-wider">
-      <span>[03]</span>
-      <span>EXPED.</span>
-    </button>
-    <button onclick="switchView('routes')" data-nav="routes" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 font-hud text-[11px] font-bold uppercase tracking-wider">
+    <button onclick="switchView('routes')" data-nav="routes" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 font-hud text-[10px] font-bold uppercase tracking-wider">
       <span>[04]</span>
       <span>RUTAS</span>
     </button>
-    <button onclick="switchView('reports')" data-nav="reports" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 font-hud text-[11px] font-bold uppercase tracking-wider">
+    <button onclick="switchView('reports')" data-nav="reports" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 font-hud text-[10px] font-bold uppercase tracking-wider">
       <span>[07]</span>
       <span>CIERRE</span>
     </button>
-    <button onclick="switchView('system')" data-nav="system" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 font-hud text-[11px] font-bold uppercase tracking-wider">
-      <span>[09]</span>
-      <span>AJUSTES</span>
+    <button id="mobile-more-btn" type="button" onclick="toggleMobileMoreMenu()" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 font-hud text-[10px] font-bold uppercase tracking-wider" aria-controls="mobile-more-menu" aria-expanded="false">
+      <span>[⋯]</span>
+      <span>MÁS</span>
     </button>
   </nav>
 
@@ -1523,7 +1574,7 @@
             </div>
             <div>
               <label class="block text-[9.5px] uppercase mb-1" style="color: var(--hud-grey);">FECHA ÚLT. GESTIÓN</label>
-              <input type="date" id="cli-last-date" value="2026-12-13" class="hud-field w-full h-9 px-2" />
+              <input type="date" id="cli-last-date" class="hud-field w-full h-9 px-2" />
             </div>
             <div class="col-span-2">
               <label class="block text-[9.5px] uppercase mb-1" style="color: var(--hud-grey);">ÚLTIMA RESPUESTA / OBSERVACIÓN</label>
@@ -1549,6 +1600,7 @@
     const IDB_STORE = 'operationalState';
     const THEME_KEY = 'jarvis_pwa_hud_theme_v3';
     const PIN_KEY = 'jarvis_pwa_hud_pin_v1';
+    const DEVELOPER_PANEL_ENABLED = false;
 
     let dbEngineMode = 'INDEXEDDB';
     let deferredInstallPrompt = null;
@@ -1597,35 +1649,25 @@
       },
       {
         id: 'kpi_3',
-        label: 'COMISIÓN ESTIMADA',
-        tag: 'COMISIÓN',
-        sourceType: 'auto:comision_total',
+        label: 'COMISIÓN POR PUNTOS',
+        tag: 'PUNTAJE',
+        sourceType: 'auto:commission_points',
         manualValue: 0,
-        subtitle: 'Cálculo dinámico por segmento configurado',
+        subtitle: 'Pago estimado según tabla de puntos',
         color: 'amber',
-        enabled: true
-      },
-      {
-        id: 'kpi_4',
-        label: 'COBERTURA Y CAMPO',
-        tag: 'GESTIÓN',
-        sourceType: 'auto:gestionados',
-        manualValue: 0,
-        subtitle: 'Cuentas gestionadas / cartera asignada',
-        color: 'white',
         enabled: true
       }
     ];
 
     const DEFAULT_INDICATORS_LIST = [
       { id: 'ind_1', label: 'REQUERIDO', value: 0, format: 'money', color: 'white' },
-      { id: 'ind_2', label: 'RECUP. NETA', value: 0, format: 'money', color: 'sky' },
+      { id: 'ind_7', label: 'COB. CALLE', value: 0, format: 'money', color: 'white' },
       { id: 'ind_3', label: 'EFICIENCIA %', value: 0, format: 'percent', color: 'white' },
       { id: 'ind_4', label: 'PASE ($)', value: 0, format: 'money', color: 'amber' },
       { id: 'ind_5', label: '% PASE', value: 0, format: 'percent', color: 'white' },
       { id: 'ind_6', label: 'CURA ($)', value: 0, format: 'money', color: 'emerald' },
-      { id: 'ind_7', label: 'COB. CALLE', value: 0, format: 'money', color: 'white' },
-      { id: 'ind_8', label: 'REGRESOS', value: 0, format: 'int', color: 'white' }
+      { id: 'ind_8', label: '% REGRESOS', value: 0, format: 'percent', color: 'white' },
+      { id: 'ind_2', label: 'RECUP. NETA', value: 0, format: 'money', color: 'sky' }
     ];
 
     const DEFAULT_SEGMENTS = [
@@ -1635,6 +1677,14 @@
       { id: 'seg_4', name: 'M90', minDays: 61, maxDays: 90, baseType: 'recuperacion', commissionPct: 0, bonusAmount: 0, metaAmount: 0 },
       { id: 'seg_5', name: 'M180', minDays: 91, maxDays: 999, baseType: 'recuperacion', commissionPct: 0, bonusAmount: 0, metaAmount: 0 }
     ];
+
+    const DEFAULT_COMMISSION_DATA = {
+      weeks: Array.from({ length: 4 }, () => ({ required: 0, collected: 0 })),
+      initialPortfolio: 0,
+      totalReturns: 0,
+      portfolio120: 0,
+      passAmount: 0
+    };
 
     const DEMO_CLIENTS = [
       {
@@ -1741,6 +1791,7 @@
       indicatorsList: JSON.parse(JSON.stringify(DEFAULT_INDICATORS_LIST)),
       indicatorsSourceLabel: 'INICIALIZADO EN CERO · LISTO PARA OPERAR',
       segments: JSON.parse(JSON.stringify(DEFAULT_SEGMENTS)),
+      commissionData: JSON.parse(JSON.stringify(DEFAULT_COMMISSION_DATA)),
       syncConfig: {
         webAppUrl: '',
         lastSync: ''
@@ -1783,30 +1834,27 @@
         categories: ["business", "finance", "productivity"],
         icons: [
           {
-            src: EMBEDDED_HUD_ICON,
-            sizes: "192x192",
-            type: "image/svg+xml",
-            purpose: "any maskable"
-          },
-          {
-            src: EMBEDDED_HUD_ICON,
-            sizes: "512x512",
+            src: "./icon.svg",
+            sizes: "192x192 512x512",
             type: "image/svg+xml",
             purpose: "any maskable"
           }
         ]
       }, null, 2),
 
+      'icon.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#000"/><polygon points="256,36 452,148 452,364 256,476 60,364 60,148" fill="none" stroke="#f8fafc" stroke-width="20"/><polygon points="256,104 392,180 392,332 256,408 120,332 120,180" fill="none" stroke="#64748b" stroke-width="12"/><text x="256" y="274" fill="#f8fafc" font-family="sans-serif" font-size="76" font-weight="bold" text-anchor="middle">JARVIS</text></svg>',
+
       'sw.js': [
         '// sw.js — Service Worker Offline-First con Pre-Caché Total para GESTOR JARVIS PWA',
-        'const CACHE_VERSION = \'jarvis-hud-pwa-v3.0.0\';',
+        'const CACHE_VERSION = \'jarvis-hud-pwa-v3.1.0\';',
         'const STATIC_CACHE = \'static-\' + CACHE_VERSION;',
         'const RUNTIME_CACHE = \'runtime-\' + CACHE_VERSION;',
         '',
         'const CORE_ASSETS = [',
         '  \'./\',',
         '  \'./index.html\',',
-        '  \'./manifest.json\'',
+        '  \'./manifest.json\',',
+        '  \'./icon.svg\'',
         '];',
         '',
         'const EXTERNAL_ASSETS = [',
@@ -1880,13 +1928,14 @@
       'README.md': [
         '# GESTOR JARVIS — Terminal Táctica PWA de Cartera y Cobros',
         '',
-        'Aplicación Web Progresiva (*Offline-First*) con inicio limpio en cero, indicadores y tarjetas KPI 100% personalizables, cálculo dinámico de comisiones por segmento, almacenamiento masivo **IndexedDB**, seguridad por **PIN** e importación/exportación directa de **Excel (`.xlsx` / `.xlsm`)**.',
+      'Aplicación Web Progresiva (*Offline-First*) con inicio limpio en cero, indicadores y tarjetas KPI 100% personalizables, comisión por puntos basada en eficiencia de cuatro semanas, pase 120 y regresos, almacenamiento **IndexedDB**, PIN local e importación/exportación de **Excel (`.xlsx` / `.xlsm`)**.',
         '',
         '## Archivos a subir en la raíz de GitHub',
         '1. `index.html`',
         '2. `manifest.json`',
         '3. `sw.js`',
-        '4. `README.md`',
+        '4. `icon.svg`',
+        '5. `README.md`',
         '',
         '## Activación en GitHub Pages',
         '1. Ve a **Settings → Pages** en tu repositorio.',
@@ -1962,6 +2011,7 @@
         indicatorsList: JSON.parse(JSON.stringify(DEFAULT_INDICATORS_LIST)),
         indicatorsSourceLabel: 'RESTABLECIDO EN CERO · LISTO PARA OPERAR',
         segments: JSON.parse(JSON.stringify(DEFAULT_SEGMENTS)),
+        commissionData: JSON.parse(JSON.stringify(DEFAULT_COMMISSION_DATA)),
         syncConfig: { ...appState.syncConfig },
         githubConfig: { ...appState.githubConfig },
         clients: [],
@@ -1973,18 +2023,61 @@
       };
     }
 
+    function normalizeDashboardIndicators(indicators) {
+      const desiredOrder = ['ind_1', 'ind_7', 'ind_3', 'ind_4', 'ind_5', 'ind_6', 'ind_8', 'ind_2'];
+      const byId = new Map(indicators.map((item) => [item.id, item]));
+      const returnsIndicator = byId.get('ind_8');
+      if (returnsIndicator?.label === 'REGRESOS' && returnsIndicator.format === 'int') {
+        returnsIndicator.label = '% REGRESOS';
+        returnsIndicator.value = 0;
+        returnsIndicator.format = 'percent';
+      }
+      return [
+        ...desiredOrder.map((id) => byId.get(id)).filter(Boolean),
+        ...indicators.filter((item) => !desiredOrder.includes(item.id))
+      ];
+    }
+
+    function normalizeCommissionData(source = {}) {
+      if (!source || typeof source !== 'object') source = {};
+      const weeks = Array.isArray(source.weeks) ? source.weeks.slice(-4) : [];
+      const normalizedWeeks = JSON.parse(JSON.stringify(DEFAULT_COMMISSION_DATA.weeks));
+      weeks.forEach((week, index) => {
+        const targetIndex = normalizedWeeks.length - weeks.length + index;
+        normalizedWeeks[targetIndex] = {
+          required: Math.max(0, Number(week.required) || 0),
+          collected: Math.max(0, Number(week.collected) || 0)
+        };
+      });
+      return {
+        weeks: normalizedWeeks,
+        initialPortfolio: Math.max(0, Number(source.initialPortfolio) || 0),
+        totalReturns: Math.max(0, Number(source.totalReturns) || 0),
+        portfolio120: Math.max(0, Number(source.portfolio120) || 0),
+        passAmount: Math.max(0, Number(source.passAmount) || 0)
+      };
+    }
+
     function applyLoadedSnapshot(parsed) {
       appState.config = { ...DEFAULT_CONFIG, ...(parsed.config || {}) };
-      appState.kpiCards = Array.isArray(parsed.kpiCards) && parsed.kpiCards.length
+      const savedKpiCards = Array.isArray(parsed.kpiCards)
         ? parsed.kpiCards
+          .filter((card) => !(card.id === 'kpi_4' && card.sourceType === 'auto:gestionados' && card.label === 'COBERTURA Y CAMPO'))
+          .map((card) => card.id === 'kpi_3' && card.label === 'COMISIÓN ESTIMADA'
+            ? { ...card, label: 'COMISIÓN POR PUNTOS', tag: 'PUNTAJE', sourceType: 'auto:commission_points', subtitle: 'Pago estimado según tabla de puntos' }
+            : card)
+        : [];
+      appState.kpiCards = savedKpiCards.length
+        ? savedKpiCards
         : JSON.parse(JSON.stringify(DEFAULT_KPI_CARDS));
       appState.indicatorsList = Array.isArray(parsed.indicatorsList) && parsed.indicatorsList.length
-        ? parsed.indicatorsList
+        ? normalizeDashboardIndicators(parsed.indicatorsList)
         : JSON.parse(JSON.stringify(DEFAULT_INDICATORS_LIST));
       appState.indicatorsSourceLabel = parsed.indicatorsSourceLabel || 'INICIALIZADO EN CERO · LISTO PARA OPERAR';
       appState.segments = Array.isArray(parsed.segments) && parsed.segments.length
         ? parsed.segments
         : JSON.parse(JSON.stringify(DEFAULT_SEGMENTS));
+      appState.commissionData = normalizeCommissionData(parsed.commissionData);
       appState.syncConfig = { webAppUrl: '', lastSync: '', ...(parsed.syncConfig || {}) };
       appState.githubConfig = { user: '', repo: 'jarvis-pwa', branch: 'main', pagesUrl: '', token: '', ...(parsed.githubConfig || {}) };
       appState.clients = Array.isArray(parsed.clients) ? parsed.clients : [];
@@ -1993,6 +2086,12 @@
       appState.mitigations = Array.isArray(parsed.mitigations) ? parsed.mitigations : [];
       appState.selectedDossierId = parsed.selectedDossierId || appState.clients[0]?.id || '';
       appState.syncQueue = Number(parsed.syncQueue) || 0;
+    }
+
+    function clearDeveloperTokenWhileDisabled() {
+      if (DEVELOPER_PANEL_ENABLED || !appState.githubConfig.token) return;
+      appState.githubConfig.token = '';
+      saveState();
     }
 
     async function initDatabaseAndLoadState() {
@@ -2033,6 +2132,7 @@
         indicatorsList: appState.indicatorsList,
         indicatorsSourceLabel: appState.indicatorsSourceLabel,
         segments: appState.segments,
+        commissionData: appState.commissionData,
         syncConfig: appState.syncConfig,
         githubConfig: appState.githubConfig,
         clients: appState.clients,
@@ -2151,6 +2251,155 @@
       return { rows, grandCuentas, grandCapital, grandVencido, grandBase, grandComision };
     }
 
+    function findCommissionTier(value, tiers) {
+      return tiers.find((tier) => value <= tier.max) || tiers[tiers.length - 1];
+    }
+
+    function computeCommissionScorecard() {
+      const data = appState.commissionData;
+      const required = data.weeks.reduce((sum, week) => sum + week.required, 0);
+      const collected = data.weeks.reduce((sum, week) => sum + week.collected, 0);
+      const efficiency = required > 0 ? Number(((collected / required) * 100).toFixed(2)) : 0;
+      const efficiencyTiers = [
+        { max: 2, score: 0, next: 2.01 },
+        { max: 2.5, score: 10, next: 2.51 },
+        { max: 3, score: 25, next: 3.01 },
+        { max: 3.5, score: 40, next: 3.51 },
+        { max: Infinity, score: 50 }
+      ];
+      const efficiencyTier = findCommissionTier(efficiency, efficiencyTiers);
+      const efficiencyNext = efficiencyTier.next ? efficiencyTier : null;
+      const efficiencyGap = required > 0 && efficiencyNext
+        ? Math.max(0, required * (efficiencyTier.next / 100) - collected)
+        : null;
+
+      const returnsPct = data.initialPortfolio > 0
+        ? Number(((data.totalReturns / data.initialPortfolio) * 100).toFixed(2))
+        : 0;
+      const returnsTiers = [
+        { max: 6, score: 0, next: 6.01 },
+        { max: 8, score: 10, next: 8.01 },
+        { max: 10, score: 15, next: 10.01 },
+        { max: 13, score: 20, next: 13.01 },
+        { max: Infinity, score: 30 }
+      ];
+      const returnsTier = findCommissionTier(returnsPct, returnsTiers);
+      const returnsNext = returnsTier.next ? returnsTier : null;
+      const returnsGap = data.initialPortfolio > 0 && returnsNext
+        ? Math.max(0, data.initialPortfolio * (returnsTier.next / 100) - data.totalReturns)
+        : null;
+
+      const passPct = data.portfolio120 > 0
+        ? Number(((data.passAmount / data.portfolio120) * 100).toFixed(2))
+        : 0;
+      const passTiers = [
+        { max: 10, score: 20 },
+        { max: 12, score: 15 },
+        { max: 14, score: 10 },
+        { max: Infinity, score: 0 }
+      ];
+      const passTier = findCommissionTier(passPct, passTiers);
+      const passTarget = passPct <= 10 ? 10 : passPct <= 12 ? 10 : passPct <= 14 ? 12 : 14;
+      const passGap = data.portfolio120 > 0
+        ? passPct <= 10
+          ? Math.max(0, data.portfolio120 * (passTarget / 100) - data.passAmount)
+          : Math.max(0, data.passAmount - data.portfolio120 * (passTarget / 100))
+        : null;
+      const passGapLabel = passPct <= 10
+        ? `MARGEN HASTA ${passTarget}%`
+        : `REDUCIR PASE PARA ${passTarget}%`;
+
+      const points = efficiencyTier.score + returnsTier.score + passTier.score;
+      const commission = points <= 10 ? 0 : Math.min(500, 100 + (Math.floor((points - 11) / 10) * 50));
+      return {
+        required, collected, efficiency, efficiencyTier, efficiencyNext, efficiencyGap,
+        returnsPct, returnsTier, returnsNext, returnsGap,
+        passPct, passTier, passTarget, passGap, passGapLabel,
+        points, commission
+      };
+    }
+
+    function renderCommissionSummary() {
+      const box = document.getElementById('commission-summary');
+      if (!box) return;
+      const metrics = computeCommissionScorecard();
+      const tile = (label, value, score, detail, color) => `
+        <div class="min-w-0 p-2 border hud-cut-sm" style="border-color: var(--hud-line); background-color: var(--bg-void);">
+          <span class="block text-[8px] sm:text-[9px] uppercase truncate" style="color: var(--hud-grey);">${label}</span>
+          <strong class="block text-xs sm:text-base ${color}">${value.toFixed(2)}%</strong>
+          <span class="block text-[8px] sm:text-[9px] font-bold">${score} PTS</span>
+          <span class="block text-[8px] sm:text-[9px] leading-tight mt-1" style="color: var(--hud-silver);">${detail}</span>
+        </div>
+      `;
+      const efficiencyDetail = metrics.efficiencyGap === null
+        ? 'INGRESA LOS 4 REQUERIDOS'
+        : metrics.efficiencyNext
+          ? `FALTAN ${formatMoney(metrics.efficiencyGap)} PARA ${metrics.efficiencyTier.next}%`
+          : 'TRAMO MÁXIMO';
+      const returnsDetail = metrics.returnsGap === null
+        ? 'INGRESA CARTERA Y REGRESO'
+        : metrics.returnsNext
+          ? `FALTAN ${formatMoney(metrics.returnsGap)} PARA ${metrics.returnsTier.next}%`
+          : 'TRAMO MÁXIMO';
+      const passDetail = metrics.passGap === null
+        ? 'INGRESA CARTERA Y PASE 120'
+        : `${metrics.passGapLabel}: ${formatMoney(metrics.passGap)}`;
+      box.innerHTML = [
+        tile('EFICIENCIA · 4 SEMANAS', metrics.efficiency, metrics.efficiencyTier.score, efficiencyDetail, 'text-sky-400'),
+        tile('PASE 120', metrics.passPct, metrics.passTier.score, passDetail, 'text-amber-400'),
+        tile('% REGRESOS', metrics.returnsPct, metrics.returnsTier.score, returnsDetail, 'text-emerald-400')
+      ].join('');
+      const awardBox = document.getElementById('commission-award-summary');
+      if (awardBox) {
+        awardBox.innerHTML = `
+          <div class="p-2 border text-center font-mono col-span-2 sm:col-span-1" style="border-color: var(--hud-line);">
+            <span class="block text-[9px] uppercase" style="color: var(--hud-grey);">PUNTAJE TOTAL</span>
+            <strong class="text-sm">${metrics.points} / 100</strong>
+          </div>
+        `;
+      }
+    }
+
+    function renderCommissionInputs() {
+      const weeksBox = document.getElementById('commission-week-inputs');
+      if (!weeksBox) return;
+      const details = document.getElementById('commission-data-details');
+      const wasOpen = details?.open;
+      weeksBox.innerHTML = appState.commissionData.weeks.map((week, index) => {
+        const label = index === 3 ? 'SEMANA ACTUAL' : `HACE ${3 - index} SEMANA${index === 2 ? '' : 'S'}`;
+        return `
+          <div class="grid grid-cols-2 gap-2 p-2 border" style="border-color: var(--hud-line);">
+            <span class="col-span-2 font-mono text-[9px] font-bold uppercase">${label}</span>
+            <label class="font-mono text-[9px] uppercase">Requerido
+              <input type="number" min="0" step="0.01" value="${week.required}" onchange="updateCommissionWeek(${index}, 'required', this.value)" class="hud-field w-full h-8 px-2 mt-1 text-xs" />
+            </label>
+            <label class="font-mono text-[9px] uppercase">Cobranza
+              <input type="number" min="0" step="0.01" value="${week.collected}" onchange="updateCommissionWeek(${index}, 'collected', this.value)" class="hud-field w-full h-8 px-2 mt-1 text-xs" />
+            </label>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('commission-initial-portfolio').value = appState.commissionData.initialPortfolio;
+      document.getElementById('commission-total-returns').value = appState.commissionData.totalReturns;
+      document.getElementById('commission-portfolio-120').value = appState.commissionData.portfolio120;
+      document.getElementById('commission-pass-120').value = appState.commissionData.passAmount;
+      if (details) details.open = Boolean(wasOpen);
+    }
+
+    function updateCommissionWeek(index, field, value) {
+      appState.commissionData.weeks[index][field] = Math.max(0, Number(value) || 0);
+      saveState();
+      renderCommissionSummary();
+      renderDashboard();
+    }
+
+    function updateCommissionValue(field, value) {
+      appState.commissionData[field] = Math.max(0, Number(value) || 0);
+      saveState();
+      renderCommissionSummary();
+      renderDashboard();
+    }
+
     function evaluateKpiCardValue(card) {
       const totalCobranza = appState.movements.reduce((acc, m) => acc + (Number(m.cobranza) || 0), 0);
       const totalRecuperacion = appState.movements.reduce((acc, m) => acc + (Number(m.recuperacion) || 0), 0);
@@ -2158,7 +2407,7 @@
       const segAnalytics = computeSegmentAnalytics();
       const req = Number(appState.config.requeridoMeta) || 0;
       const eficiencia = req > 0 ? ((totalRecuperacion / req) * 100) : 0;
-      const gestionados = appState.clients.filter((c) => c.visitadoHoy || c.recuperado || c.ultimaGestion === '2026-12-13').length;
+      const gestionados = appState.clients.filter((c) => c.ultimaGestion === getLocalIsoDate()).length;
       const visitasValidas = appState.movements.filter((m) => m.validVisit).length;
 
       switch (card.sourceType) {
@@ -2168,6 +2417,8 @@
           return formatMoney(totalRecuperacion);
         case 'auto:comision_total':
           return formatMoney(segAnalytics.grandComision);
+        case 'auto:commission_points':
+          return formatMoney(computeCommissionScorecard().commission);
         case 'auto:reserva':
           return formatMoney(totalReservaRecup);
         case 'auto:gestionados':
@@ -2199,7 +2450,7 @@
       const officeUpper = `${appState.config.oficina} · ${appState.config.gestor}`.toUpperCase();
       document.getElementById('sidebar-office-label').textContent = officeUpper;
       document.getElementById('db-engine-badge').textContent = `DB: ${dbEngineMode}`;
-      document.getElementById('hud-telemetry-capsule').textContent = `BASE: 13/12/2026 · SEM 50 · ${appState.config.oficina.toUpperCase()}`;
+      updateDashboardDate();
 
       document.getElementById('badge-portfolio').textContent = appState.clients.length;
       document.getElementById('badge-routes').textContent = appState.clients.filter((c) => !c.visitadoHoy && !c.recuperado).length;
@@ -2207,6 +2458,8 @@
       document.getElementById('badge-logbook').textContent = appState.movements.length;
 
       populateClientSelectors();
+      renderCommissionSummary();
+      renderCommissionInputs();
       renderDashboard();
       renderPortfolio();
       renderDossierHud();
@@ -2217,6 +2470,35 @@
       renderLogbook();
       renderSettingsEditors();
       loadConfigInputs();
+    }
+
+    function getIsoWeekInfo(date) {
+      const weekDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      weekDate.setUTCDate(weekDate.getUTCDate() + 4 - (weekDate.getUTCDay() || 7));
+      const yearStart = new Date(Date.UTC(weekDate.getUTCFullYear(), 0, 1));
+      const weekNumber = Math.ceil((((weekDate - yearStart) / 86400000) + 1) / 7);
+      return { weekNumber, year: weekDate.getUTCFullYear() };
+    }
+
+    function getLocalIsoDate(date = new Date()) {
+      const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+      return localDate.toISOString().slice(0, 10);
+    }
+
+    function getLocalDateTime(date = new Date()) {
+      const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+      return localDate.toISOString().slice(0, 16);
+    }
+
+    function updateDashboardDate() {
+      const today = new Date();
+      const dateLabel = today.toLocaleDateString('es-SV', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const { weekNumber } = getIsoWeekInfo(today);
+      const dateText = `HOY: ${dateLabel} · SEM ${String(weekNumber).padStart(2, '0')}`;
+      const capsule = document.getElementById('hud-telemetry-capsule');
+      const dashboardDate = document.getElementById('dashboard-current-date');
+      if (capsule) capsule.textContent = `${dateText} · ${appState.config.oficina.toUpperCase()}`;
+      if (dashboardDate) dashboardDate.textContent = dateText;
     }
 
     function renderDashboard() {
@@ -2370,6 +2652,7 @@
      * =========================================================================
      */
     function switchSettingsSubTab(tabName) {
+      if (tabName === 'github' && !DEVELOPER_PANEL_ENABLED) return;
       appState.activeSettingsTab = tabName;
       ['kpis', 'segments', 'general', 'github'].forEach((t) => {
         const panel = document.getElementById(`stab-panel-${t}`);
@@ -2418,6 +2701,7 @@
                 <option value="auto:cobranza" ${k.sourceType === 'auto:cobranza' ? 'selected' : ''}>Auto: Cobranza</option>
                 <option value="auto:recuperacion" ${k.sourceType === 'auto:recuperacion' ? 'selected' : ''}>Auto: Recup. Capital</option>
                 <option value="auto:comision_total" ${k.sourceType === 'auto:comision_total' ? 'selected' : ''}>Auto: Comisión Total</option>
+                <option value="auto:commission_points" ${k.sourceType === 'auto:commission_points' ? 'selected' : ''}>Auto: Comisión por puntos</option>
                 <option value="auto:reserva" ${k.sourceType === 'auto:reserva' ? 'selected' : ''}>Auto: Reserva</option>
                 <option value="auto:gestionados" ${k.sourceType === 'auto:gestionados' ? 'selected' : ''}>Auto: Gestionados</option>
                 <option value="auto:visitas" ${k.sourceType === 'auto:visitas' ? 'selected' : ''}>Auto: Visitas</option>
@@ -2484,7 +2768,7 @@
       const segTbody = document.getElementById('settings-segments-tbody');
       const segAnalytics = computeSegmentAnalytics();
       const comBadge = document.getElementById('settings-total-commission-badge');
-      if (comBadge) comBadge.textContent = `COMISIÓN ESTIMADA: ${formatMoney(segAnalytics.grandComision)}`;
+      if (comBadge) comBadge.textContent = `COMISIÓN SEGMENTOS: ${formatMoney(segAnalytics.grandComision)}`;
 
       if (segTbody) {
         segTbody.innerHTML = appState.segments.map((s, idx) => `
@@ -2656,6 +2940,10 @@
     }
 
     function openConfiguredGithubRepo() {
+      if (!DEVELOPER_PANEL_ENABLED) {
+        showToast('EL PANEL DE DESARROLLO ESTÁ OCULTO HASTA CONTAR CON AUTENTICACIÓN DE SERVIDOR', 'warning');
+        return;
+      }
       const { user, repo } = appState.githubConfig;
       if (!user || !repo) {
         showToast('INGRESA TU USUARIO Y REPOSITORIO GITHUB PRIMERO', 'warning');
@@ -2665,6 +2953,10 @@
     }
 
     async function pushFilesToGithubApi() {
+      if (!DEVELOPER_PANEL_ENABLED) {
+        showToast('EL PANEL DE DESARROLLO ESTÁ OCULTO HASTA CONTAR CON AUTENTICACIÓN DE SERVIDOR', 'warning');
+        return;
+      }
       const { user, repo, branch, token } = appState.githubConfig;
       if (!user || !repo || !token) {
         showToast('PARA PUSH DIRECTO INGRESA USUARIO, REPO Y PERSONAL ACCESS TOKEN', 'warning');
@@ -2680,6 +2972,7 @@
         const filesToUpload = [
           { path: 'index.html', content: '<!DOCTYPE html>\n' + document.documentElement.outerHTML },
           { path: 'manifest.json', content: GITHUB_ASSETS['manifest.json'] },
+          { path: 'icon.svg', content: GITHUB_ASSETS['icon.svg'] },
           { path: 'sw.js', content: GITHUB_ASSETS['sw.js'] },
           { path: 'README.md', content: GITHUB_ASSETS['README.md'] }
         ];
@@ -2818,6 +3111,7 @@
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
+        setPwaInstallButtonsHidden(false);
         const hBtn = document.getElementById('header-install-btn');
         const sBtn = document.getElementById('sidebar-install-btn');
         if (hBtn) hBtn.textContent = '⬇ INSTALAR APP';
@@ -2825,18 +3119,33 @@
       });
       window.addEventListener('appinstalled', () => {
         deferredInstallPrompt = null;
+        setPwaInstallButtonsHidden(true);
         showToast('GESTOR JARVIS INSTALADO COMO APP NATIVA', 'success');
+      });
+      const isInstalled = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+      setPwaInstallButtonsHidden(isInstalled);
+    }
+
+    function setPwaInstallButtonsHidden(hidden) {
+      ['header-install-btn', 'sidebar-install-btn'].forEach((id) => {
+        document.getElementById(id)?.classList.toggle('hidden', hidden);
       });
     }
 
     async function triggerPwaInstall() {
       if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') {
-          showToast('INSTALACIÓN INICIADA EN EL DISPOSITIVO', 'success');
-        }
+        const promptEvent = deferredInstallPrompt;
         deferredInstallPrompt = null;
+        try {
+          await promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
+          if (choice?.outcome === 'accepted') {
+            showToast('INSTALACIÓN INICIADA EN EL DISPOSITIVO', 'success');
+          }
+        } catch (err) {
+          console.error('No se pudo abrir el diálogo de instalación PWA:', err);
+          showToast('NO SE PUDO INICIAR LA INSTALACIÓN. USA EL MENÚ DEL NAVEGADOR.', 'warning');
+        }
         return;
       }
       const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -2859,7 +3168,7 @@
     function downloadPromiseIcs(promiseId) {
       const p = appState.promises.find((x) => x.id === promiseId);
       if (!p) return;
-      const dtClean = (p.dateTime || '2026-12-14T10:00').replace(/[-:]/g, '');
+      const dtClean = (p.dateTime || getLocalDateTime(new Date(Date.now() + 60 * 60 * 1000))).replace(/[-:]/g, '');
       const startStamp = dtClean.length === 13 ? dtClean + '00' : dtClean.slice(0, 15);
       const endHour = String((parseInt(startStamp.slice(9, 11), 10) + 1) % 24).padStart(2, '0');
       const endStamp = startStamp.slice(0, 9) + endHour + startStamp.slice(11, 15);
@@ -2958,10 +3267,7 @@
     function toggleSimulatedOffline() {
       appState.simulatedOffline = !appState.simulatedOffline;
       if (!isOffline() && appState.syncQueue > 0) {
-        const synced = appState.syncQueue;
-        appState.syncQueue = 0;
-        saveState();
-        showToast(`CONEXIÓN RESTAURADA: ${synced} REGISTRO(S) SINCRONIZADO(S)`, 'success');
+        showToast(`CONEXIÓN RESTAURADA: ${appState.syncQueue} REGISTRO(S) PENDIENTE(S). SINCRONIZA PARA CONFIRMAR.`, 'warning');
       } else if (isOffline()) {
         showToast('MODO CAMPO OFFLINE ACTIVADO // INDEXEDDB LOCAL', 'warning');
       }
@@ -2982,11 +3288,7 @@
     }
 
     function injectPwaManifest() {
-      try {
-        document.getElementById('dynamic-apple-icon').href = EMBEDDED_HUD_ICON;
-        const blob = new Blob([GITHUB_ASSETS['manifest.json']], { type: 'application/manifest+json' });
-        document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
-      } catch (e) {}
+      document.getElementById('dynamic-apple-icon').href = EMBEDDED_HUD_ICON;
     }
 
     // --- [02] CARTERA ---
@@ -3317,7 +3619,7 @@
       const c = appState.clients.find((x) => x.id === clientId);
       if (!c) return;
       c.estadoValidacion = status;
-      c.ultimaGestion = '2026-12-13';
+      c.ultimaGestion = getLocalIsoDate();
       if (status === 'RECUPERADO') {
         c.recuperado = true;
         c.ultimaRespuesta = 'RECUPERADO — Validado en expediente táctico.';
@@ -3399,7 +3701,7 @@
       const c = appState.clients.find((x) => x.id === clientId);
       if (!c) return;
       c.visitadoHoy = true;
-      c.ultimaGestion = '2026-12-13';
+      c.ultimaGestion = getLocalIsoDate();
       c.ultimaRespuesta = `Visita válida ejecutada en ${c.tipoDireccion} (sin contacto directo).`;
       if (c.tipoDireccion === 'Negocio') c.visitasNegocio = (Number(c.visitasNegocio) || 0) + 1;
       else if (c.tipoDireccion === 'Trabajo') c.visitasTrabajo = (Number(c.visitasTrabajo) || 0) + 1;
@@ -3703,6 +4005,7 @@
       }
 
       const cutLabel = document.getElementById('report-cut-select')?.value || 'Cierre 19:00';
+      const currentWeek = getIsoWeekInfo(new Date());
       const visitasHoy = appState.movements.filter((m) => m.validVisit).length;
       const promesasPend = appState.promises.filter((p) => p.status === 'Pendiente').length;
       const req = Number(appState.config.requeridoMeta) || 0;
@@ -3726,7 +4029,7 @@
           ].join('\n');
         } else {
           textBox.textContent = [
-            `REPORTE SEMANAL DE CARTERA — SEMANA 50 / 2026`,
+            `REPORTE SEMANAL DE CARTERA — SEMANA ${currentWeek.weekNumber} / ${currentWeek.year}`,
             `Gestor: ${appState.config.gestor} | Oficina: ${appState.config.oficina}`,
             `----------------------------------------`,
             `• Cartera Asignada: ${appState.clients.length} créditos`,
@@ -3863,7 +4166,7 @@
 
       if (result.startsWith('Pagará')) {
         const amt = Number(document.getElementById('act-promise-amount').value) || Number(c.cuota) || 0;
-        const dt = document.getElementById('act-promise-date').value || '2026-12-14T10:00';
+        const dt = document.getElementById('act-promise-date').value || getLocalDateTime(new Date(Date.now() + 60 * 60 * 1000));
         appState.promises.unshift({
           id: 'p_' + Date.now(),
           clientId: c.id,
@@ -3894,7 +4197,7 @@
         else c.visitasDomicilio = (Number(c.visitasDomicilio) || 0) + 1;
       }
 
-      c.ultimaGestion = '2026-12-13';
+      c.ultimaGestion = getLocalIsoDate();
       c.ultimaRespuesta = `${result}: ${notes}`;
 
       appState.movements.unshift({
@@ -3929,6 +4232,7 @@
       document.getElementById('cli-dui').value = '';
       document.getElementById('cli-gestor').value = appState.config.gestor;
       document.getElementById('cli-oficina').value = appState.config.oficina;
+      document.getElementById('cli-last-date').value = getLocalIsoDate();
       document.getElementById('client-modal').classList.remove('hidden');
     }
 
@@ -3978,7 +4282,7 @@
       document.getElementById('cli-special').value = c.casoEspecial || 'Normal';
       document.getElementById('cli-val-status').value = c.estadoValidacion || '';
       document.getElementById('cli-estrategia').value = c.estrategia || '';
-      document.getElementById('cli-last-date').value = c.ultimaGestion || '2026-12-13';
+      document.getElementById('cli-last-date').value = c.ultimaGestion || '';
       document.getElementById('cli-last-resp').value = c.ultimaRespuesta || '';
 
       document.getElementById('client-modal').classList.remove('hidden');
@@ -4032,7 +4336,7 @@
         estadoValidacion: valStatus,
         recuperado: valStatus === 'RECUPERADO',
         estrategia: document.getElementById('cli-estrategia').value.trim(),
-        ultimaGestion: document.getElementById('cli-last-date').value || '2026-12-13',
+        ultimaGestion: document.getElementById('cli-last-date').value || getLocalIsoDate(),
         ultimaRespuesta: document.getElementById('cli-last-resp').value.trim()
       };
 
@@ -4078,8 +4382,80 @@
       return isNaN(n) ? fallback : n;
     }
 
+    function importCommissionDataFromWorkbook(workbook) {
+      const weeklyRows = [];
+      const importedValues = {};
+      const summaryFields = [
+        { field: 'initialPortfolio', match: (key) => key.includes('carterainicial') && !key.includes('120') },
+        { field: 'totalReturns', match: (key) => key.includes('regresototal') || key.includes('regresostotal') || key.includes('regresoscartera') },
+        { field: 'portfolio120', match: (key) => key.includes('cartera120') },
+        { field: 'passAmount', match: (key) => key.includes('pase120') }
+      ];
+
+      workbook.SheetNames.forEach((sheetName) => {
+        const matrix = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { header: 1, defval: '' });
+        matrix.forEach((row, rowIndex) => {
+          const headers = row.map(normalizeHeaderKey);
+          const weekIndex = headers.findIndex((key) => key === 'semana' || key.startsWith('semana'));
+          const requiredIndex = headers.findIndex((key) => key.includes('requerido'));
+          const collectedIndex = headers.findIndex((key) => key.includes('cobranza') || key.includes('cobrado') || key.includes('cobrad'));
+
+          if (weekIndex !== -1 && requiredIndex !== -1 && collectedIndex !== -1) {
+            for (let dataIndex = rowIndex + 1; dataIndex < matrix.length; dataIndex++) {
+              const dataRow = matrix[dataIndex];
+              if (dataRow.every((cell) => cell === '' || cell === null || cell === undefined)) break;
+              if (dataRow.some((cell) => normalizeHeaderKey(cell) === 'semana')) break;
+              const weekText = String(dataRow[weekIndex] || '').match(/\d+/)?.[0];
+              const requiredValue = dataRow[requiredIndex];
+              const collectedValue = dataRow[collectedIndex];
+              if (!weekText || requiredValue === '' || collectedValue === '') continue;
+              weeklyRows.push({
+                week: Number(weekText),
+                required: Math.max(0, parseExcelNumber(requiredValue)),
+                collected: Math.max(0, parseExcelNumber(collectedValue))
+              });
+            }
+          }
+
+          const nextRow = matrix[rowIndex + 1] || [];
+          summaryFields.forEach(({ field, match }) => {
+            const fieldIndex = headers.findIndex(match);
+            if (fieldIndex === -1 || nextRow[fieldIndex] === '' || nextRow[fieldIndex] === undefined) return;
+            const value = parseExcelNumber(nextRow[fieldIndex], NaN);
+            if (Number.isFinite(value)) importedValues[field] = Math.max(0, value);
+          });
+
+          row.forEach((cell, cellIndex) => {
+            const key = normalizeHeaderKey(cell);
+            const field = summaryFields.find((candidate) => candidate.match(key))?.field;
+            if (!field) return;
+            for (let valueIndex = cellIndex + 1; valueIndex < Math.min(row.length, cellIndex + 4); valueIndex++) {
+              const rawValue = row[valueIndex];
+              if (rawValue === '' || rawValue === null || rawValue === undefined) continue;
+              const value = parseExcelNumber(rawValue, NaN);
+              if (Number.isFinite(value)) {
+                importedValues[field] = Math.max(0, value);
+                break;
+              }
+            }
+          });
+        });
+      });
+
+      if (weeklyRows.length) {
+        const latestWeeks = weeklyRows
+          .sort((a, b) => a.week - b.week)
+          .slice(-4)
+          .map(({ required, collected }) => ({ required, collected }));
+        importedValues.weeks = latestWeeks;
+      }
+      if (!Object.keys(importedValues).length) return false;
+      appState.commissionData = normalizeCommissionData({ ...appState.commissionData, ...importedValues });
+      return true;
+    }
+
     function excelSerialToIsoDate(val) {
-      if (!val) return '2026-12-13';
+      if (!val) return '';
       if (typeof val === 'number' && val > 20000 && val < 80000) {
         const d = new Date(Math.round((val - 25569) * 86400 * 1000));
         return d.toISOString().slice(0, 10);
@@ -4295,6 +4671,7 @@
         try {
           const data = new Uint8Array(e.target.result);
           const workbook = XLSX.read(data, { type: 'array' });
+          const commissionImported = importCommissionDataFromWorkbook(workbook);
           const targetSheet = workbook.SheetNames.find((n) => /indic|resum|dash|control|diario/i.test(n)) || workbook.SheetNames[0];
           const sheet = workbook.Sheets[targetSheet];
           const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
@@ -4312,17 +4689,28 @@
             norm[normalizeHeaderKey(k)] = chosenRow[k];
           });
 
+          const indicatorAliases = {
+            ind_1: ['requerido'],
+            ind_2: ['recupneta', 'recuperacionneta'],
+            ind_3: ['eficiencia', 'eficienciapct'],
+            ind_4: ['pase', 'pase120', 'pasemonto'],
+            ind_5: ['pasepct', 'porcentajepase'],
+            ind_6: ['cura', 'curamonto'],
+            ind_7: ['cobcalle', 'cobranzacalle'],
+            ind_8: ['regresos', 'regresospct', 'porcentajeregresos']
+          };
           appState.indicatorsList.forEach((item) => {
-            const key = normalizeHeaderKey(item.label);
-            if (norm[key] !== undefined && norm[key] !== '') {
-              item.value = parseExcelNumber(norm[key], item.value);
-            }
+            const keys = [normalizeHeaderKey(item.label), ...(indicatorAliases[item.id] || [])];
+            const matchedKey = keys.find((key) => norm[key] !== undefined && norm[key] !== '');
+            if (matchedKey) item.value = parseExcelNumber(norm[matchedKey], item.value);
           });
 
           appState.indicatorsSourceLabel = `EXCEL: ${file.name.toUpperCase()} (${targetSheet.toUpperCase()})`;
           registerOfflineMutation();
           refreshAll();
-          showToast(`INDICADORES CARGADOS DESDE ${file.name.toUpperCase()}`, 'success');
+          showToast(commissionImported
+            ? `INDICADORES Y COMISIÓN CARGADOS DESDE ${file.name.toUpperCase()}`
+            : `INDICADORES CARGADOS DESDE ${file.name.toUpperCase()}`, 'success');
         } catch (err) {
           showToast('ERROR AL LEER EXCEL DE INDICADORES', 'danger');
         }
@@ -4407,7 +4795,15 @@
         if (json && json.ok === false) {
           throw new Error(json.error || 'Error en servidor Apps Script');
         }
-        const list = Array.isArray(json) ? json : (json.resultados || json.clients || []);
+        const list = Array.isArray(json) ? json
+          : Array.isArray(json?.resultados) ? json.resultados
+            : Array.isArray(json?.clients) ? json.clients
+              : null;
+        if (!list) {
+          updateConnectivityUI();
+          showToast('ENDPOINT INCOMPATIBLE: NO DEVOLVIÓ UNA LISTA DE CLIENTES', 'warning');
+          return;
+        }
         if (list.length > 0) {
           list.forEach((r, idx) => {
             const ref = String(r.referencia || r.ref || '').trim();
@@ -4456,7 +4852,7 @@
               gestor: r.gestor || appState.config.gestor,
               casoEspecial: r.casoEspecial || 'Normal',
               estadoValidacion: r.estadoValidacion || '',
-              ultimaGestion: r.fechaUltimaGestion || '2026-12-13',
+              ultimaGestion: r.fechaUltimaGestion || '',
               ultimaRespuesta: r.ultimaRespuesta || '',
               visitadoHoy: existIdx !== -1 ? appState.clients[existIdx].visitadoHoy : false,
               recuperado: r.estadoValidacion === 'RECUPERADO'
@@ -4521,12 +4917,8 @@
             movements: appState.movements
           })
         });
-        appState.syncQueue = 0;
-        appState.syncConfig.lastSync = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        saveState();
         updateConnectivityUI();
-        loadConfigInputs();
-        showToast('VALIDACIONES ENVIADAS A HOJA REMOTA', 'success');
+        showToast('ENVÍO INTENTADO, SIN CONFIRMACIÓN DEL SERVIDOR. LA COLA SIGUE PENDIENTE.', 'warning');
       } catch (err) {
         updateConnectivityUI();
         showToast('ERROR AL ENVIAR DATOS REMOTOS', 'danger');
@@ -4539,6 +4931,7 @@
         kpiCards: appState.kpiCards,
         indicatorsList: appState.indicatorsList,
         segments: appState.segments,
+        commissionData: appState.commissionData,
         githubConfig: appState.githubConfig,
         clients: appState.clients,
         promises: appState.promises,
@@ -4582,6 +4975,7 @@
     };
 
     function switchView(viewName) {
+      toggleMobileMoreMenu(false);
       appState.activeView = viewName;
       Object.keys(VIEW_HEADERS).forEach((v) => {
         const sec = document.getElementById(`view-${v}`);
@@ -4591,6 +4985,10 @@
       document.querySelectorAll('[data-nav]').forEach((btn) => {
         btn.classList.toggle('active', btn.getAttribute('data-nav') === viewName);
       });
+      const mobileMoreButton = document.getElementById('mobile-more-btn');
+      if (mobileMoreButton) {
+        mobileMoreButton.classList.toggle('active', ['dossier', 'promises', 'tools', 'logbook', 'system'].includes(viewName));
+      }
 
       const meta = VIEW_HEADERS[viewName] || VIEW_HEADERS.dashboard;
       document.getElementById('page-title').textContent = meta[0];
@@ -4603,6 +5001,15 @@
         previewGithubAsset(appState.activeGhAsset);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMoreMenu(forceOpen) {
+      const menu = document.getElementById('mobile-more-menu');
+      const button = document.getElementById('mobile-more-btn');
+      if (!menu || !button) return;
+      const isOpen = forceOpen ?? menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isOpen);
+      button.setAttribute('aria-expanded', String(isOpen));
     }
 
     function applyTheme(theme) {
@@ -4620,16 +5027,19 @@
     }
 
     function runFullSystemAudit() {
+      const manifestUrl = document.getElementById('dynamic-manifest')?.href || '';
+      const manifestIsStatic = Boolean(manifestUrl) && !manifestUrl.startsWith('blob:');
+      const serviceWorkerAvailable = 'serviceWorker' in navigator && window.isSecureContext;
       const checks = [
         { ok: dbEngineMode === 'INDEXEDDB', title: `Motor Almacenamiento (${dbEngineMode})`, desc: 'Persistencia local masiva lista para operar sin internet.' },
         { ok: true, title: 'Inicio Limpio en Cero + Reset', desc: 'Los indicadores arrancan en 0.00 en dispositivos nuevos.' },
-        { ok: true, title: 'KPIs, Indicadores y Comisiones Dinámicas', desc: '100% reordenables y calculados según segmentos configurados.' },
+        { ok: manifestIsStatic, title: 'Manifiesto PWA', desc: manifestIsStatic ? 'Manifiesto servido desde la raíz para resolver el alcance e icono de instalación.' : 'El manifiesto no está disponible como archivo estático.' },
+        { ok: serviceWorkerAvailable, title: 'Service Worker', desc: serviceWorkerAvailable ? 'El navegador permite registrar el modo sin conexión.' : 'Se requiere HTTPS (o localhost) y soporte del navegador.' },
+        { ok: true, title: 'Comisión por puntos y por segmento', desc: 'Los puntos se calculan con los tramos de eficiencia, pase 120 y regresos configurados.' },
         { ok: typeof XLSX !== 'undefined', title: 'Motor Excel SheetJS (.xlsx/.xlsm)', desc: typeof XLSX !== 'undefined' ? 'Operativo para importar/exportar hojas Excel.' : 'Sin acceso a CDN externo.' }
       ];
 
-      const box = document.getElementById('system-audit-results');
-      if (!box) return;
-      box.innerHTML = checks.map((chk) => `
+      const resultsHtml = checks.map((chk) => `
         <div class="p-2 border font-mono text-[10.5px] flex items-start gap-2 ${chk.ok ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-amber-500/40 bg-amber-500/10'}">
           <span class="font-bold ${chk.ok ? 'text-emerald-400' : 'text-amber-400'}">${chk.ok ? '[OK]' : '[!]'}</span>
           <div>
@@ -4638,6 +5048,9 @@
           </div>
         </div>
       `).join('');
+      document.querySelectorAll('[data-system-audit-results]').forEach((box) => {
+        box.innerHTML = resultsHtml;
+      });
     }
 
     function previewGithubAsset(filename) {
@@ -4748,9 +5161,11 @@
         applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
         setupPwaInstallListener();
         await initDatabaseAndLoadState();
+        clearDeveloperTokenWhileDisabled();
         checkPinLockOnStartup();
         injectPwaManifest();
         refreshAll();
+        window.setInterval(updateDashboardDate, 60_000);
         updateConnectivityUI();
         runFullSystemAudit();
         previewGithubAsset('manifest.json');
@@ -4760,7 +5175,10 @@
         window.addEventListener('offline', updateConnectivityUI);
 
         if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js').catch((err) => {
+            console.error('No se pudo registrar el Service Worker:', err);
+            showToast('NO SE PUDO ACTIVAR EL MODO SIN CONEXIÓN', 'warning');
+          });
         }
       } catch (err) {
         console.error('Error al inicializar JARVIS PWA:', err);
