@@ -3184,29 +3184,43 @@ case 'auto:cartera':
       });
     }
 
-    async function triggerPwaInstall() {
-      if (deferredInstallPrompt) {
-        const promptEvent = deferredInstallPrompt;
-        deferredInstallPrompt = null;
-        try {
-          await promptEvent.prompt();
-          const choice = await promptEvent.userChoice;
-          if (choice?.outcome === 'accepted') {
-            showToast('INSTALACIÓN INICIADA EN EL DISPOSITIVO', 'success');
-          }
-        } catch (err) {
-          console.error('No se pudo abrir el diálogo de instalación PWA:', err);
-          showToast('NO SE PUDO INICIAR LA INSTALACIÓN. USA EL MENÚ DEL NAVEGADOR.', 'warning');
-        }
-        return;
-      }
-      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-      if (isIos) {
-        showToast('EN IPHONE/IPAD: TOCA COMPARTIR (⬆) → "AÑADIR A PANTALLA DE INICIO"', 'info');
+   async function triggerPwaInstall() {
+  const isInstalled =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    navigator.standalone === true;
+
+  if (isInstalled) {
+    alert('JARVIS ya está instalado en este dispositivo.');
+    return;
+  }
+
+  if (deferredInstallPrompt) {
+    const promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+
+    try {
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+
+      if (choice.outcome === 'accepted') {
+        alert('Instalación de JARVIS aceptada.');
       } else {
-        showToast('ABRE EL MENÚ DEL NAVEGADOR (⋮) → "INSTALAR APLICACIÓN" O SUBE A GITHUB PAGES', 'info');
+        alert('Instalación cancelada.');
       }
+    } catch (error) {
+      console.error('Error de instalación:', error);
+      alert('No se pudo abrir el instalador. Utiliza el menú del navegador.');
     }
+    return;
+  }
+
+  alert(
+    'JARVIS todavía no puede abrir el instalador automático.\n\n' +
+    'ANDROID: Abre Chrome, toca los tres puntos y selecciona Instalar aplicación o Añadir a pantalla de inicio.\n\n' +
+    'WINDOWS: En Edge, abre el menú, entra en Aplicaciones e instala este sitio como aplicación.\n\n' +
+    'IPHONE: Abre Safari, toca Compartir y selecciona Añadir a pantalla de inicio.'
+  );
+}
 
     function buildMapLinks(c) {
       const rawQuery = `${c.direccion || ''} ${c.ciudad || ''} ${c.departamento || 'El Salvador'}`.trim();
