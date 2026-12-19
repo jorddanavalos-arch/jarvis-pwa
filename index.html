@@ -1627,14 +1627,18 @@
     };
 
  const DEFAULT_KPI_CARDS = [
-  {
-    id: 'cartera',
-    title: 'Cartera asignada',
-    label: 'Cartera asignada',
-    icon: 'users',
-    enabled: true,
-    order: 1
-  },
+ {
+  id: 'cartera',
+  title: 'Cartera asignada',
+  label: 'Cartera asignada',
+  sourceType: 'auto:cartera',
+  icon: 'users',
+  color: 'sky',
+  tag: 'CARTERA',
+  subtitle: 'Clientes asignados',
+  enabled: true,
+  order: 1
+},
   {
     id: 'cobranza',
     title: 'Cobranza',
