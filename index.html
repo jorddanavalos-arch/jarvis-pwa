@@ -1643,6 +1643,7 @@
     id: 'cobranza',
     title: 'Cobranza',
     label: 'Cobranza',
+    sourceType: 'auto:cobranza',
     icon: 'dollar-sign',
     enabled: true,
     order: 2
@@ -1651,6 +1652,7 @@
     id: 'pase',
     title: 'Pase',
     label: 'Pase',
+    sourceType: 'auto:pass',
     icon: 'trending-up',
     enabled: true,
     order: 3
@@ -1659,6 +1661,7 @@
     id: 'regresos',
     title: 'Regresos',
     label: 'Regresos',
+    sourceType: 'auto:returns',
     icon: 'percent',
     enabled: true,
     order: 4
@@ -1667,6 +1670,7 @@
     id: 'puntos',
     title: 'Puntos obtenidos',
     label: 'Puntos obtenidos',
+    sourceType: 'auto:points',
     icon: 'award',
     enabled: true,
     order: 5
@@ -1675,6 +1679,7 @@
     id: 'comision_proyectada',
     title: 'Comisión proyectada',
     label: 'Comisión proyectada',
+    sourceType: 'auto:commission_points',
     icon: 'calculator',
     enabled: true,
     order: 6
@@ -2447,6 +2452,18 @@ case 'auto:cartera':
   return `${totalClientes} clientes | ${formatMoney(saldoTotalCartera)}`;
 
 
+        case 'auto:points':
+          return String(computeCommissionScorecard().totalPoints ?? 0);
+        case 'auto:pass': {
+          const d = appState.commissionData || {};
+          const base = Number(d.portfolio120) || 0;
+          return base > 0 ? `${((Number(d.passAmount) || 0) / base * 100).toFixed(1)}%` : 'Sin datos';
+        }
+        case 'auto:returns': {
+          const d = appState.commissionData || {};
+          const base = Number(d.initialPortfolio) || 0;
+          return base > 0 ? `${((Number(d.totalReturns) || 0) / base * 100).toFixed(1)}%` : 'Sin datos';
+        }
         case 'auto:cobranza':
           return formatMoney(totalCobranza);
         case 'auto:recuperacion':
@@ -3136,22 +3153,6 @@ case 'auto:cartera':
       showToast('PIN DE SEGURIDAD ACTIVADO', 'success');
     }
 
-
-  const isInstalled =
-    window.matchMedia('(display-mode: standalone)').matches ||
-    navigator.standalone === true;
-
-  if (isInstalled) {
-    showToast('JARVIS YA ESTÁ INSTALADO', 'success');
-    return;
-  }
-
-  alert(
-    'Para instalar JARVIS:\n\n' +
-    'Abre el menú de tu navegador y selecciona ' +
-    '"Instalar aplicación" o "Añadir a pantalla de inicio".'
-  );
-}
     function disableSecurityPin() {
       localStorage.removeItem(PIN_KEY);
       sessionUnlocked = false;
