@@ -3136,6 +3136,22 @@ case 'auto:cartera':
       showToast('PIN DE SEGURIDAD ACTIVADO', 'success');
     }
 
+
+  const isInstalled =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    navigator.standalone === true;
+
+  if (isInstalled) {
+    showToast('JARVIS YA ESTÁ INSTALADO', 'success');
+    return;
+  }
+
+  alert(
+    'Para instalar JARVIS:\n\n' +
+    'Abre el menú de tu navegador y selecciona ' +
+    '"Instalar aplicación" o "Añadir a pantalla de inicio".'
+  );
+}
     function disableSecurityPin() {
       localStorage.removeItem(PIN_KEY);
       sessionUnlocked = false;
