@@ -2426,17 +2426,25 @@
       const totalRecuperacion = appState.movements.reduce((acc, m) => acc + (Number(m.recuperacion) || 0), 0);
       const totalReservaRecup = appState.movements.reduce((acc, m) => acc + (Number(m.reserva) || 0), 0);
       const segAnalytics = computeSegmentAnalytics();
-      const totalClientes = appState.clients.filter(
+ const clientesReales = appState.clients.filter(
   (c) => !c.isDemo && !c.demo
-).length;
+);
+
+const totalClientes = clientesReales.length;
+
+const saldoTotalCartera = clientesReales.reduce(
+  (total, cliente) =>
+    total + (Number(cliente.saldoCapital) || 0),
+  0
+);
       const req = Number(appState.config.requeridoMeta) || 0;
       const eficiencia = req > 0 ? ((totalRecuperacion / req) * 100) : 0;
       const gestionados = appState.clients.filter((c) => c.ultimaGestion === getLocalIsoDate()).length;
       const visitasValidas = appState.movements.filter((m) => m.validVisit).length;
 
    switch (card.sourceType) {
-  case 'auto:cartera':
-    return `${totalClientes} clientes`;
+case 'auto:cartera':
+  return `${totalClientes} clientes | ${formatMoney(saldoTotalCartera)}`;
 
 
         case 'auto:cobranza':
