@@ -1626,39 +1626,56 @@
       capVencidoThreshold: 200.00
     };
 
-    const DEFAULT_KPI_CARDS = [
-      {
-        id: 'kpi_1',
-        label: 'COBRANZA EFECTIVA',
-        tag: 'PAGOS',
-        sourceType: 'auto:cobranza',
-        manualValue: 0,
-        subtitle: 'Dinero pagado por clientes (Calle + Ventanilla)',
-        color: 'emerald',
-        enabled: true
-      },
-      {
-        id: 'kpi_2',
-        label: 'RECUPERACIÓN CAPITAL',
-        tag: 'CURA',
-        sourceType: 'auto:recuperacion',
-        manualValue: 0,
-        subtitle: 'Capital recuperado en cuentas curadas',
-        color: 'sky',
-        enabled: true
-      },
-      {
-        id: 'kpi_3',
-        label: 'COMISIÓN POR PUNTOS',
-        tag: 'PUNTAJE',
-        sourceType: 'auto:commission_points',
-        manualValue: 0,
-        subtitle: 'Pago estimado según tabla de puntos',
-        color: 'amber',
-        enabled: true
-      }
-    ];
-
+ const DEFAULT_KPI_CARDS = [
+  {
+    id: 'cartera',
+    title: 'Cartera asignada',
+    label: 'Cartera asignada',
+    icon: 'users',
+    enabled: true,
+    order: 1
+  },
+  {
+    id: 'cobranza',
+    title: 'Cobranza',
+    label: 'Cobranza',
+    icon: 'dollar-sign',
+    enabled: true,
+    order: 2
+  },
+  {
+    id: 'pase',
+    title: 'Pase',
+    label: 'Pase',
+    icon: 'trending-up',
+    enabled: true,
+    order: 3
+  },
+  {
+    id: 'regresos',
+    title: 'Regresos',
+    label: 'Regresos',
+    icon: 'percent',
+    enabled: true,
+    order: 4
+  },
+  {
+    id: 'puntos',
+    title: 'Puntos obtenidos',
+    label: 'Puntos obtenidos',
+    icon: 'award',
+    enabled: true,
+    order: 5
+  },
+  {
+    id: 'comision_proyectada',
+    title: 'Comisión proyectada',
+    label: 'Comisión proyectada',
+    icon: 'calculator',
+    enabled: true,
+    order: 6
+  }
+];
     const DEFAULT_INDICATORS_LIST = [
       { id: 'ind_1', label: 'REQUERIDO', value: 0, format: 'money', color: 'white' },
       { id: 'ind_7', label: 'COB. CALLE', value: 0, format: 'money', color: 'white' },
