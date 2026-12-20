@@ -1,0 +1,16 @@
+{
+  "name": "jarvis-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:css && npm run copy:vendor",
+    "build:css": "tailwindcss -i ./src/tailwind.css -o ./assets/tailwind.css --minify",
+    "copy:vendor": "node ./scripts/copy-vendor.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  },
+  "dependencies": {
+    "@keep-lts/xlsx": "0.18.6"
+  }
+}

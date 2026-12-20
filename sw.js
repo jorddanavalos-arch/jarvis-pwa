@@ -5,7 +5,7 @@
  * ============================================================================
  */
 
-const CACHE_VERSION = 'jarvis-hud-pwa-v3.1.0';
+const CACHE_VERSION = 'jarvis-hud-pwa-v3.3.0';
 const STATIC_CACHE = `static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -13,15 +13,12 @@ const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './icon.svg'
-];
-
-// Librerías externas necesarias para que Excel y el diseño funcionen offline
-const EXTERNAL_ASSETS = [
-  'https://cdn.tailwindcss.com',
-  'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&family=Rajdhani:wght@600;700&display=swap'
+  './manifest.webmanifest',
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './assets/tailwind.css',
+  './assets/xlsx.full.min.js'
 ];
 
 // 1. INSTALACIÓN: Guarda en caché los archivos principales inmediatamente
@@ -30,13 +27,6 @@ self.addEventListener('install', (event) => {
     caches.open(STATIC_CACHE)
       .then(async (cache) => {
         await cache.addAll(CORE_ASSETS);
-        await Promise.allSettled(
-          EXTERNAL_ASSETS.map((url) =>
-            fetch(url, { mode: 'no-cors' })
-              .then((response) => cache.put(url, response))
-              .catch(() => null)
-          )
-        );
       })
       .then(() => self.skipWaiting())
   );

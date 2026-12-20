@@ -12,29 +12,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="JARVIS HUD" />
-  <link id="dynamic-manifest" rel="manifest" href="./manifest.json" />
-  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link id="dynamic-manifest" rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 
-  <!-- TIPOGRAFÍA TÉCNICA HUD Y FRAMEWORKS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            hud: ['Rajdhani', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Recursos locales para funcionamiento sin CDN -->
+  <link rel="stylesheet" href="./assets/tailwind.css" />
+  <script src="./assets/xlsx.full.min.js"></script>
 
   <style>
     :root {
@@ -396,7 +380,7 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 w-full sm:w-auto">
           <div id="hud-loader-strip" class="hidden xl:flex items-center gap-2.5 px-3 py-1.5 border hud-cut-sm" style="border-color: var(--hud-line); background-color: var(--bg-panel);">
             <span id="hud-loader-text" class="font-mono text-[10px] font-bold tracking-wider uppercase">SYSTEM ONLINE // READY</span>
             <div class="flex items-center gap-1">
@@ -1172,8 +1156,8 @@
                   <button onclick="downloadCurrentHtml()" class="h-8 px-3 bg-white text-black hover:bg-slate-200 font-hud text-xs font-bold uppercase tracking-wider hud-cut-sm">
                     1. INDEX.HTML
                   </button>
-                  <button onclick="downloadGithubFile('manifest.json')" class="h-8 px-2.5 border font-mono text-[10px] font-bold hover:bg-white hover:text-black" style="border-color: var(--hud-line-strong);">
-                    2. MANIFEST.JSON
+                  <button onclick="downloadGithubFile('manifest.webmanifest')" class="h-8 px-2.5 border font-mono text-[10px] font-bold hover:bg-white hover:text-black" style="border-color: var(--hud-line-strong);">
+                    2. MANIFEST.WEBMANIFEST
                   </button>
                   <button onclick="downloadGithubFile('icon.svg')" class="h-8 px-2.5 border font-mono text-[10px] font-bold hover:bg-white hover:text-black" style="border-color: var(--hud-line-strong);">
                     3. ICON.SVG
@@ -1193,7 +1177,7 @@
               <div class="border" style="border-color: var(--hud-line-strong); background-color: var(--bg-void);">
                 <div class="flex items-center justify-between px-3 py-1.5 border-b" style="border-color: var(--hud-line); background-color: var(--bg-panel);">
                   <div class="flex gap-1.5">
-                    <button onclick="previewGithubAsset('manifest.json')" data-gh-tab="manifest.json" class="gh-tab-btn px-2 py-0.5 font-mono text-[11px]">manifest.json</button>
+                    <button onclick="previewGithubAsset('manifest.webmanifest')" data-gh-tab="manifest.webmanifest" class="gh-tab-btn px-2 py-0.5 font-mono text-[11px]">manifest.webmanifest</button>
                     <button onclick="previewGithubAsset('sw.js')" data-gh-tab="sw.js" class="gh-tab-btn px-2 py-0.5 font-mono text-[11px]">sw.js</button>
                     <button onclick="previewGithubAsset('README.md')" data-gh-tab="README.md" class="gh-tab-btn px-2 py-0.5 font-mono text-[11px]">README.md</button>
                     <button onclick="previewGithubAsset('Code.gs')" data-gh-tab="Code.gs" class="gh-tab-btn px-2 py-0.5 font-mono text-[11px]">Code.gs</button>
@@ -1840,30 +1824,34 @@
       activeView: 'dashboard',
       activeSettingsTab: 'kpis',
       reportFormat: 'daily',
-      activeGhAsset: 'manifest.json'
+      activeGhAsset: 'manifest.webmanifest'
     };
 
-    const EMBEDDED_HUD_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23000000'/%3E%3Cpolygon points='256,36 452,148 452,364 256,476 60,364 60,148' fill='none' stroke='%23f8fafc' stroke-width='20'/%3E%3Cpolygon points='256,104 392,180 392,332 256,408 120,332 120,180' fill='none' stroke='%2364748b' stroke-width='12'/%3E%3Ctext x='256' y='274' fill='%23f8fafc' font-family='sans-serif' font-weight='bold' font-size='76' text-anchor='middle'%3EJARVIS%3C/text%3E%3C/svg%3E";
-
     const GITHUB_ASSETS = {
-      'manifest.json': JSON.stringify({
+      'manifest.webmanifest': JSON.stringify({
         name: "GESTOR JARVIS — Terminal Táctica PWA de Cartera y Cobros",
         short_name: "JARVIS HUD",
         description: "Terminal táctica Offline-First para gestión de cartera, control 180, visitas de campo, expedientes, comisiones e indicadores.",
-        start_url: "./index.html",
+        id: "./",
+        start_url: "./",
         scope: "./",
         display: "standalone",
-        orientation: "portrait-primary",
         background_color: "#000000",
         theme_color: "#000000",
         lang: "es-SV",
         categories: ["business", "finance", "productivity"],
         icons: [
           {
-            src: "./icon.svg",
-            sizes: "192x192 512x512",
-            type: "image/svg+xml",
-            purpose: "any maskable"
+            src: "./icon-192.png",
+            sizes: "192x192",
+            type: "image/png",
+            purpose: "any"
+          },
+          {
+            src: "./icon-512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any"
           }
         ]
       }, null, 2),
@@ -1872,35 +1860,25 @@
 
       'sw.js': [
         '// sw.js — Service Worker Offline-First con Pre-Caché Total para GESTOR JARVIS PWA',
-        'const CACHE_VERSION = \'jarvis-hud-pwa-v3.1.0\';',
+        'const CACHE_VERSION = \'jarvis-hud-pwa-v3.3.0\';',
         'const STATIC_CACHE = \'static-\' + CACHE_VERSION;',
         'const RUNTIME_CACHE = \'runtime-\' + CACHE_VERSION;',
         '',
         'const CORE_ASSETS = [',
         '  \'./\',',
         '  \'./index.html\',',
-        '  \'./manifest.json\',',
-        '  \'./icon.svg\'',
-        '];',
-        '',
-        'const EXTERNAL_ASSETS = [',
-        '  \'https://cdn.tailwindcss.com\',',
-        '  \'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js\'',
+        '  \'./manifest.webmanifest\',',
+        '  \'./icon.svg\',',
+        '  \'./icon-192.png\',',
+        '  \'./icon-512.png\',',
+        '  \'./assets/tailwind.css\',',
+        '  \'./assets/xlsx.full.min.js\'',
         '];',
         '',
         'self.addEventListener(\'install\', (event) => {',
         '  event.waitUntil(',
         '    caches.open(STATIC_CACHE)',
-        '      .then(async (cache) => {',
-        '        await cache.addAll(CORE_ASSETS);',
-        '        await Promise.allSettled(',
-        '          EXTERNAL_ASSETS.map((url) =>',
-        '            fetch(url, { mode: \'no-cors\' })',
-        '              .then((res) => cache.put(url, res))',
-        '              .catch(() => null)',
-        '          )',
-        '        );',
-        '      })',
+        '      .then((cache) => cache.addAll(CORE_ASSETS))',
         '      .then(() => self.skipWaiting())',
         '  );',
         '});',
@@ -1958,14 +1936,18 @@
         '',
         '## Archivos a subir en la raíz de GitHub',
         '1. `index.html`',
-        '2. `manifest.json`',
+        '2. `manifest.webmanifest`',
         '3. `sw.js`',
         '4. `icon.svg`',
-        '5. `README.md`',
+        '5. `icon-192.png` and `icon-512.png`',
+        '6. `assets/tailwind.css` and `assets/xlsx.full.min.js`',
+        '7. `README.md`',
+        '',
+        'Run `npm ci` and `npm run build` before serving the app. Dependencies are local; no CDN access is required at runtime.',
         '',
         '## Activación en GitHub Pages',
         '1. Ve a **Settings → Pages** en tu repositorio.',
-        '2. Selecciona **Deploy from a branch** → Rama **`main`** (`/root`) y guarda.',
+        '2. Selecciona **Deploy from a branch** → Rama **`main`** (`/ (root)`) y guarda.',
         '3. Abre la URL HTTPS en tu teléfono e instala la PWA desde el botón **⬇ INSTALAR APP**.'
       ].join('\n'),
 
@@ -3024,10 +3006,16 @@ case 'auto:cartera':
         showToast('SUBIENDO ARCHIVOS A GITHUB...', 'info');
         const filesToUpload = [
           { path: 'index.html', content: '<!DOCTYPE html>\n' + document.documentElement.outerHTML },
-          { path: 'manifest.json', content: GITHUB_ASSETS['manifest.json'] },
+          { path: 'manifest.webmanifest', content: GITHUB_ASSETS['manifest.webmanifest'] },
           { path: 'icon.svg', content: GITHUB_ASSETS['icon.svg'] },
           { path: 'sw.js', content: GITHUB_ASSETS['sw.js'] },
-          { path: 'README.md', content: GITHUB_ASSETS['README.md'] }
+          { path: 'README.md', content: GITHUB_ASSETS['README.md'] },
+          { path: 'icon-192.png', localUrl: './icon-192.png' },
+          { path: 'icon-512.png', localUrl: './icon-512.png' },
+          { path: 'assets/tailwind.css', localUrl: './assets/tailwind.css' },
+          { path: 'assets/xlsx.full.min.js', localUrl: './assets/xlsx.full.min.js' },
+          { path: 'assets/xlsx.LICENSE.txt', localUrl: './assets/xlsx.LICENSE.txt' },
+          { path: 'assets/xlsx.NOTICE.txt', localUrl: './assets/xlsx.NOTICE.txt' }
         ];
 
         for (const f of filesToUpload) {
@@ -3041,7 +3029,19 @@ case 'auto:cartera':
             sha = existing.sha;
           }
 
-          const b64 = btoa(unescape(encodeURIComponent(f.content)));
+          let b64;
+          if (f.localUrl) {
+            const response = await fetch(f.localUrl);
+            if (!response.ok) throw new Error(`No se pudo leer ${f.localUrl}`);
+            const bytes = new Uint8Array(await response.arrayBuffer());
+            let binary = '';
+            for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+              binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+            }
+            b64 = btoa(binary);
+          } else {
+            b64 = btoa(unescape(encodeURIComponent(f.content)));
+          }
           const putRes = await fetch(apiUrl, {
             method: 'PUT',
             headers: {
@@ -3061,6 +3061,7 @@ case 'auto:cartera':
 
         showToast('TODOS LOS ARCHIVOS PUBLICADOS EN GITHUB CON ÉXITO', 'success');
       } catch (err) {
+        console.error('No se pudieron publicar los archivos a GitHub:', err);
         showToast('NO SE PUDO PUBLICAR VÍA API · USA LOS BOTONES DE DESCARGA', 'danger');
       }
     }
@@ -3352,10 +3353,6 @@ case 'auto:cartera':
       document.getElementById('net-label-header').textContent = offline ? 'OFFLINE' : 'ONLINE';
       document.getElementById('hud-loader-text').textContent = offline ? 'OFFLINE CACHE // READY' : 'SYSTEM ONLINE // READY';
       document.getElementById('offline-banner').classList.toggle('hidden', !offline);
-    }
-
-    function injectPwaManifest() {
-      document.getElementById('dynamic-apple-icon').href = EMBEDDED_HUD_ICON;
     }
 
     // --- [02] CARTERA ---
@@ -5097,13 +5094,16 @@ case 'auto:cartera':
       const manifestUrl = document.getElementById('dynamic-manifest')?.href || '';
       const manifestIsStatic = Boolean(manifestUrl) && !manifestUrl.startsWith('blob:');
       const serviceWorkerAvailable = 'serviceWorker' in navigator && window.isSecureContext;
+      const localStylesLoaded = [...document.styleSheets].some((sheet) => sheet.href === new URL('./assets/tailwind.css', window.location.href).href);
+      const localExcelLoaded = typeof XLSX !== 'undefined';
       const checks = [
         { ok: dbEngineMode === 'INDEXEDDB', title: `Motor Almacenamiento (${dbEngineMode})`, desc: 'Persistencia local masiva lista para operar sin internet.' },
         { ok: true, title: 'Inicio Limpio en Cero + Reset', desc: 'Los indicadores arrancan en 0.00 en dispositivos nuevos.' },
         { ok: manifestIsStatic, title: 'Manifiesto PWA', desc: manifestIsStatic ? 'Manifiesto servido desde la raíz para resolver el alcance e icono de instalación.' : 'El manifiesto no está disponible como archivo estático.' },
         { ok: serviceWorkerAvailable, title: 'Service Worker', desc: serviceWorkerAvailable ? 'El navegador permite registrar el modo sin conexión.' : 'Se requiere HTTPS (o localhost) y soporte del navegador.' },
+        { ok: localStylesLoaded, title: 'Estilos locales', desc: localStylesLoaded ? 'Tailwind se carga desde el repositorio, sin depender de un CDN.' : 'No se encontró el CSS local compilado; ejecuta npm run build.' },
         { ok: true, title: 'Comisión por puntos y por segmento', desc: 'Los puntos se calculan con los tramos de eficiencia, pase 120 y regresos configurados.' },
-        { ok: typeof XLSX !== 'undefined', title: 'Motor Excel SheetJS (.xlsx/.xlsm)', desc: typeof XLSX !== 'undefined' ? 'Operativo para importar/exportar hojas Excel.' : 'Sin acceso a CDN externo.' }
+        { ok: localExcelLoaded, title: 'Motor Excel (.xlsx/.xlsm)', desc: localExcelLoaded ? 'La librería local está lista para importar/exportar hojas Excel.' : 'No se encontró la librería local de Excel; ejecuta npm run build.' }
       ];
 
       const resultsHtml = checks.map((chk) => `
@@ -5230,12 +5230,11 @@ case 'auto:cartera':
         await initDatabaseAndLoadState();
         clearDeveloperTokenWhileDisabled();
         checkPinLockOnStartup();
-        injectPwaManifest();
         refreshAll();
         window.setInterval(updateDashboardDate, 60_000);
         updateConnectivityUI();
         runFullSystemAudit();
-        previewGithubAsset('manifest.json');
+        previewGithubAsset('manifest.webmanifest');
         switchView('dashboard');
 
         window.addEventListener('online', updateConnectivityUI);
