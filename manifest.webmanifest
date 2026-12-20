@@ -1,6 +1,6 @@
 {
-  "name": "GESTOR JARVIS — Terminal Táctica PWA de Cartera y Cobros",
-  "short_name": "JARVIS HUD",
+  "name": "JARVIS GESTOR",
+  "short_name": "JARVIS GESTOR",
   "description": "Terminal táctica Offline-First para gestión de cartera, control 180, visitas de campo, expedientes, comisiones e indicadores.",
   "id": "./",
   "start_url": "./",

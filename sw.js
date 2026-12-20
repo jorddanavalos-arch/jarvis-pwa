@@ -1,11 +1,11 @@
 /**
  * ============================================================================
- * GESTOR JARVIS PWA — SERVICE WORKER OFFLINE-FIRST (sw.js)
+ * JARVIS GESTOR PWA — SERVICE WORKER OFFLINE-FIRST (sw.js)
  * Pre-caché de interfaz, librerías Excel/UI y soporte total sin conexión
  * ============================================================================
  */
 
-const CACHE_VERSION = 'jarvis-hud-pwa-v3.3.0';
+const CACHE_VERSION = 'jarvis-hud-pwa-v3.4.0';
 const STATIC_CACHE = `static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 

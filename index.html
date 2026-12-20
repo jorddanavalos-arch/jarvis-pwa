@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>GESTOR JARVIS | Terminal Táctica PWA de Cartera y Cobros</title>
+  <title>JARVIS GESTOR | Sistema de gestión</title>
 
   <!-- META TAGS PWA Y CONFIGURACIÓN NATIVA -->
   <meta name="description" content="Terminal táctica Offline-First para gestión de cartera, control 180, visitas de campo, expedientes, promesas, comisiones e indicadores." />
@@ -11,7 +11,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="JARVIS HUD" />
+  <meta name="apple-mobile-web-app-title" content="JARVIS GESTOR" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link id="dynamic-manifest" rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -82,16 +82,6 @@
       padding: 2px 11px;
       text-transform: uppercase;
       clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-    }
-
-    .hud-telemetry-capsule {
-      background: var(--hud-white);
-      color: var(--bg-void);
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      padding: 2px 10px;
-      letter-spacing: 0.04em;
-      clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 100%, 0 100%);
     }
 
     .hud-hatch-bar {
@@ -253,15 +243,11 @@
   <!-- MENÚ LATERAL TÁCTICO HUD (ESCRITORIO) -->
   <aside class="hidden lg:flex lg:w-80 lg:flex-col lg:fixed lg:inset-y-0 border-r z-30" style="background-color: var(--bg-panel); border-color: var(--hud-line-strong);">
     <div class="p-4 border-b flex items-center gap-3" style="border-color: var(--hud-line);">
-      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" class="shrink-0">
-        <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" stroke="currentColor" stroke-width="1.6" fill="transparent"/>
-        <polygon points="18,8 26,13 26,23 18,28 10,23 10,13" stroke="#64748b" stroke-width="1.1"/>
-        <circle cx="18" cy="18" r="3.2" fill="currentColor"/>
-      </svg>
+      <img src="./icon.svg" alt="" width="42" height="42" class="shrink-0" />
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2">
-          <span class="hud-title-block text-sm">GESTOR JARVIS</span>
-          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 border" style="border-color: var(--hud-line-strong);">PWA v3.1.0</span>
+          <span class="hud-title-block text-sm">JARVIS GESTOR</span>
+          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 border" style="border-color: var(--hud-line-strong);">PWA</span>
         </div>
         <p id="sidebar-office-label" class="font-mono text-[10px] uppercase tracking-wider mt-1 truncate" style="color: var(--hud-grey);">
           OFICINA LOURDES · E. RIVAS
@@ -358,20 +344,36 @@
   <div class="flex-1 lg:pl-80 flex flex-col min-h-screen pb-24 lg:pb-8">
     <!-- CABECERA TÁCTICA SUPERIOR -->
     <header class="sticky top-0 z-20 border-b px-3 sm:px-6 py-2.5" style="background-color: var(--bg-void); border-color: var(--hud-line-strong);">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="max-w-7xl mx-auto flex flex-col gap-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-2" style="border-color: var(--hud-line);">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="./icon.svg" alt="Emblema JARVIS" width="46" height="46" class="shrink-0" />
+            <div class="min-w-0">
+              <h1 class="font-hud text-xl sm:text-2xl font-bold uppercase tracking-[0.14em] leading-none">JARVIS <span class="text-violet-600 dark:text-violet-400">GESTOR</span></h1>
+              <p class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.18em] mt-1" style="color: var(--hud-grey);">SISTEMA DE GESTIÓN</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:flex items-center gap-x-4 gap-y-1 font-mono text-[10px] sm:text-[11px] border px-2.5 py-1.5" style="border-color: var(--hud-line); background-color: var(--bg-panel);" aria-label="Fecha, semana y hora actual">
+            <span id="header-live-date" class="col-span-2 sm:col-span-1 uppercase" style="color: var(--hud-silver);"></span>
+            <span id="header-live-week" class="uppercase text-violet-600 dark:text-violet-400"></span>
+            <time id="header-live-time" class="font-bold tabular-nums text-emerald-700 dark:text-emerald-400" aria-live="off"></time>
+          </div>
+          <div class="w-full sm:w-auto flex flex-wrap items-end justify-end gap-2 border-l-2 border-violet-500/60 pl-2.5" style="background-color: var(--bg-panel);">
+            <label class="flex flex-col gap-1 font-mono text-[9px] font-bold uppercase tracking-wider" style="color: var(--hud-grey);">
+              Gestor
+              <input id="manager-name-input" type="text" maxlength="80" autocomplete="name" placeholder="Nombre del gestor" aria-label="Nombre del gestor" onchange="saveManagerIdentity()" onkeydown="if(event.key==='Enter')this.blur()" class="hud-field h-8 w-40 max-w-[46vw] px-2 text-[11px] normal-case" />
+            </label>
+            <label class="flex flex-col gap-1 font-mono text-[9px] font-bold uppercase tracking-wider" style="color: var(--hud-grey);">
+              Código
+              <input id="manager-code-input" type="text" inputmode="numeric" pattern="(?:[0-9]{4}|[0-9]{6})" maxlength="6" placeholder="4 o 6 dígitos" aria-label="Código de gestor, 4 o 6 dígitos" onchange="saveManagerIdentity()" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)" onkeydown="if(event.key==='Enter')this.blur()" class="hud-field h-8 w-28 max-w-[34vw] px-2 text-[11px] tabular-nums" />
+            </label>
+          </div>
+        </div>
         <div class="flex items-center gap-2.5 min-w-0">
-          <svg class="lg:hidden shrink-0" width="30" height="30" viewBox="0 0 36 36" fill="none">
-            <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" stroke="currentColor" stroke-width="1.6"/>
-            <circle cx="18" cy="18" r="3" fill="currentColor"/>
-          </svg>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="lg:hidden hud-title-block text-xs">GESTOR JARVIS</span>
               <span id="page-title" class="font-hud text-base sm:text-lg font-bold uppercase tracking-wider truncate">
                 [01] PANEL OPERATIVO E INDICADORES
-              </span>
-              <span id="hud-telemetry-capsule" class="hidden sm:inline-block hud-telemetry-capsule text-[10px]">
-                BASE: 13/12/2026 · SEM 50 · LOURDES
               </span>
             </div>
             <p id="page-subtitle" class="font-mono text-[10px] uppercase tracking-wider truncate" style="color: var(--hud-grey);">
@@ -472,7 +474,6 @@
             <div>
               <span class="font-mono text-[9.5px] font-bold px-2 py-0.5 bg-sky-500/20 text-sky-400 border border-sky-500/40">INDICADORES PERSONALIZADOS</span>
               <h3 class="font-hud text-base font-bold uppercase tracking-wider inline-block ml-1.5">TABLERO DE INDICADORES Y CONTROL DIARIO</h3>
-              <span id="dashboard-current-date" class="block font-mono text-[10px] mt-1" style="color: var(--hud-grey);"></span>
               <p id="ind-source-tag" class="font-mono text-[10px] mt-0.5" style="color: var(--hud-grey);">ESTADO: INICIALIZADO EN CERO · PERSONALIZABLE EN [09] AJUSTES</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -561,7 +562,7 @@
 
         <div class="hud-panel p-3.5 space-y-3">
           <div class="flex flex-col md:flex-row gap-2.5">
-            <input type="text" id="portfolio-search" oninput="renderPortfolio()" placeholder="BUSCAR POR NOMBRE, CRÉDITO, CLIENTE, DUI O ZONA..." class="hud-field flex-1 h-10 px-3.5 font-mono text-xs" />
+            <input type="search" id="portfolio-search" oninput="renderPortfolio()" placeholder="BUSCAR CLIENTE POR NOMBRE, CRÉDITO, DUI O ZONA..." aria-label="Buscar clientes por nombre o identificador" class="hud-field flex-1 h-10 px-3.5 font-mono text-xs" />
 
             <div class="flex flex-wrap gap-2">
               <select id="filter-mora" onchange="renderPortfolio()" class="hud-field h-10 px-3 font-mono text-xs">
@@ -1604,6 +1605,8 @@
 
     const DEFAULT_CONFIG = {
       gestor: 'E. Rivas',
+      managerName: '',
+      managerCode: '',
       oficina: 'GCC Lourdes',
       zonaAsignada: 'Lourdes',
       requeridoMeta: 0.00,
@@ -1625,10 +1628,11 @@
 },
   {
     id: 'cobranza',
-    title: 'Cobranza',
-    label: 'Cobranza',
+    title: 'JARVIS GESTOR',
+    label: 'JARVIS GESTOR',
     sourceType: 'auto:cobranza',
     icon: 'dollar-sign',
+    subtitle: 'Cobranza registrada',
     enabled: true,
     order: 2
   },
@@ -1829,8 +1833,8 @@
 
     const GITHUB_ASSETS = {
       'manifest.webmanifest': JSON.stringify({
-        name: "GESTOR JARVIS — Terminal Táctica PWA de Cartera y Cobros",
-        short_name: "JARVIS HUD",
+        name: "JARVIS GESTOR",
+        short_name: "JARVIS GESTOR",
         description: "Terminal táctica Offline-First para gestión de cartera, control 180, visitas de campo, expedientes, comisiones e indicadores.",
         id: "./",
         start_url: "./",
@@ -1852,15 +1856,21 @@
             sizes: "512x512",
             type: "image/png",
             purpose: "any"
+          },
+          {
+            src: "./icon.svg",
+            sizes: "any",
+            type: "image/svg+xml",
+            purpose: "any"
           }
         ]
       }, null, 2),
 
-      'icon.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#000"/><polygon points="256,36 452,148 452,364 256,476 60,364 60,148" fill="none" stroke="#f8fafc" stroke-width="20"/><polygon points="256,104 392,180 392,332 256,408 120,332 120,180" fill="none" stroke="#64748b" stroke-width="12"/><text x="256" y="274" fill="#f8fafc" font-family="sans-serif" font-size="76" font-weight="bold" text-anchor="middle">JARVIS</text></svg>',
+      'icon.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="#080a0d"/><rect x="4" y="4" width="112" height="112" rx="21" fill="none" stroke="#94a3b8" stroke-width="3"/><rect x="10" y="10" width="100" height="100" rx="17" fill="#101318" stroke="#334155"/><path d="M17 20 43 35 60 26 77 35 103 20 98 57 88 71 76 96 60 108 44 96 32 71 22 57Z" fill="#0b1017" stroke="#cbd5e1" stroke-width="2.5" stroke-linejoin="round"/><path d="m43 35 17-9 17 9-17 15Zm-21 22 21-22-2 29-19-7Zm56 7-2-29 22 22-19 7ZM42 64l18-14 18 14-7 23-11 9-11-9Zm18-14v46l-11-9Zm-18 14-10 7 12 25 10-9Zm36 0 10 7-12 25-10-9Z" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="1" stroke-linejoin="round"/><path d="m34 54 14 3-7 6Zm52 0-14 3 7 6Z" fill="#a855f7"/><path d="m53 86 7 8 7-8-7 3Z" fill="#7c3aed"/></svg>',
 
       'sw.js': [
-        '// sw.js — Service Worker Offline-First con Pre-Caché Total para GESTOR JARVIS PWA',
-        'const CACHE_VERSION = \'jarvis-hud-pwa-v3.3.0\';',
+        '// sw.js — Service Worker Offline-First con Pre-Caché Total para JARVIS GESTOR PWA',
+        'const CACHE_VERSION = \'jarvis-hud-pwa-v3.4.0\';',
         'const STATIC_CACHE = \'static-\' + CACHE_VERSION;',
         'const RUNTIME_CACHE = \'runtime-\' + CACHE_VERSION;',
         '',
@@ -1930,7 +1940,7 @@
       ].join('\n'),
 
       'README.md': [
-        '# GESTOR JARVIS — Terminal Táctica PWA de Cartera y Cobros',
+        '# JARVIS GESTOR',
         '',
       'Aplicación Web Progresiva (*Offline-First*) con inicio limpio en cero, indicadores y tarjetas KPI 100% personalizables, comisión por puntos basada en eficiencia de cuatro semanas, pase 120 y regresos, almacenamiento **IndexedDB**, PIN local e importación/exportación de **Excel (`.xlsx` / `.xlsm`)**.',
         '',
@@ -1943,7 +1953,7 @@
         '6. `assets/tailwind.css` and `assets/xlsx.full.min.js`',
         '7. `README.md`',
         '',
-        'Run `npm ci` and `npm run build` before serving the app. Dependencies are local; no CDN access is required at runtime.',
+        'Ejecuta `npm ci` y `npm run build` antes de servir la app. Las dependencias se cargan localmente, sin CDN.',
         '',
         '## Activación en GitHub Pages',
         '1. Ve a **Settings → Pages** en tu repositorio.',
@@ -1952,7 +1962,7 @@
       ].join('\n'),
 
       'Code.gs': [
-        '// Conector Google Apps Script (Code.gs) — GESTOR JARVIS PWA',
+        '// Conector Google Apps Script (Code.gs) — JARVIS GESTOR PWA',
         '// Pega este código en Extensiones -> Apps Script de tu Google Sheet "CLIENTES"',
         '// e impleméntalo como Aplicación Web para sincronizar desde [09] Ajustes -> [C] General, PIN y Sync.',
         'function doGet(e) {',
@@ -2071,9 +2081,15 @@
       const savedKpiCards = Array.isArray(parsed.kpiCards)
         ? parsed.kpiCards
           .filter((card) => !(card.id === 'kpi_4' && card.sourceType === 'auto:gestionados' && card.label === 'COBERTURA Y CAMPO'))
-          .map((card) => card.id === 'kpi_3' && card.label === 'COMISIÓN ESTIMADA'
-            ? { ...card, label: 'COMISIÓN POR PUNTOS', tag: 'PUNTAJE', sourceType: 'auto:commission_points', subtitle: 'Pago estimado según tabla de puntos' }
-            : card)
+          .map((card) => {
+            if (card.id === 'kpi_3' && card.label === 'COMISIÓN ESTIMADA') {
+              return { ...card, label: 'COMISIÓN POR PUNTOS', tag: 'PUNTAJE', sourceType: 'auto:commission_points', subtitle: 'Pago estimado según tabla de puntos' };
+            }
+            if (card.id === 'cobranza' && card.sourceType === 'auto:cobranza' && card.label === 'Cobranza') {
+              return { ...card, title: 'JARVIS GESTOR', label: 'JARVIS GESTOR', subtitle: 'Cobranza registrada' };
+            }
+            return card;
+          })
         : [];
       appState.kpiCards = savedKpiCards.length
         ? savedKpiCards
@@ -2482,8 +2498,8 @@ case 'auto:cartera':
      * =========================================================================
      */
     function refreshAll() {
-      const officeUpper = `${appState.config.oficina} · ${appState.config.gestor}`.toUpperCase();
-      document.getElementById('sidebar-office-label').textContent = officeUpper;
+      const managerLabel = getManagerDisplayName();
+      document.getElementById('sidebar-office-label').textContent = `${appState.config.oficina} · ${managerLabel}`.toUpperCase();
       document.getElementById('db-engine-badge').textContent = `DB: ${dbEngineMode}`;
       updateDashboardDate();
 
@@ -2505,6 +2521,7 @@ case 'auto:cartera':
       renderLogbook();
       renderSettingsEditors();
       loadConfigInputs();
+      loadManagerIdentityInputs();
     }
 
     function getIsoWeekInfo(date) {
@@ -2527,13 +2544,28 @@ case 'auto:cartera':
 
     function updateDashboardDate() {
       const today = new Date();
-      const dateLabel = today.toLocaleDateString('es-SV', { day: '2-digit', month: '2-digit', year: 'numeric' });
-      const { weekNumber } = getIsoWeekInfo(today);
-      const dateText = `HOY: ${dateLabel} · SEM ${String(weekNumber).padStart(2, '0')}`;
-      const capsule = document.getElementById('hud-telemetry-capsule');
-      const dashboardDate = document.getElementById('dashboard-current-date');
-      if (capsule) capsule.textContent = `${dateText} · ${appState.config.oficina.toUpperCase()}`;
-      if (dashboardDate) dashboardDate.textContent = dateText;
+      const { weekNumber, year } = getIsoWeekInfo(today);
+      const date = document.getElementById('header-live-date');
+      const week = document.getElementById('header-live-week');
+      const time = document.getElementById('header-live-time');
+      if (date) {
+        date.textContent = today.toLocaleDateString('es-SV', {
+          weekday: 'long',
+          day: '2-digit',
+          month: 'long',
+          year: 'numeric'
+        }).toLocaleUpperCase('es-SV');
+      }
+      if (week) week.textContent = `SEMANA ${String(weekNumber).padStart(2, '0')} · ${year}`;
+      if (time) {
+        time.textContent = today.toLocaleTimeString('es-SV', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23'
+        });
+        time.dateTime = today.toISOString();
+      }
     }
 
     function renderDashboard() {
@@ -3050,7 +3082,7 @@ case 'auto:cartera':
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              message: `Deploy GESTOR JARVIS PWA (${f.path})`,
+              message: `Deploy JARVIS GESTOR PWA (${f.path})`,
               content: b64,
               branch,
               ...(sha ? { sha } : {})
@@ -3174,7 +3206,7 @@ case 'auto:cartera':
       window.addEventListener('appinstalled', () => {
         deferredInstallPrompt = null;
         setPwaInstallButtonsHidden(true);
-        showToast('GESTOR JARVIS INSTALADO COMO APP NATIVA', 'success');
+        showToast('JARVIS GESTOR INSTALADO COMO APP NATIVA', 'success');
       });
       const isInstalled = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
       setPwaInstallButtonsHidden(isInstalled);
@@ -3244,14 +3276,14 @@ case 'auto:cartera':
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//GESTOR JARVIS PWA//COBRANZA//ES',
+        'PRODID:-//JARVIS GESTOR PWA//COBRANZA//ES',
         'BEGIN:VEVENT',
         `UID:jarvis-promesa-${p.id}@jarvis.local`,
         `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
         `DTSTART:${startStamp}`,
         `DTEND:${endStamp}`,
         `SUMMARY:Promesa Pago ${formatMoney(p.amount)} - ${p.clientName} (Ref ${p.ref})`,
-        `DESCRIPTION:Seguimiento de promesa de pago registrada en GESTOR JARVIS. Canal: ${p.channel}. Monto: ${formatMoney(p.amount)}.`,
+        `DESCRIPTION:Seguimiento de promesa de pago registrada en JARVIS GESTOR. Canal: ${p.channel}. Monto: ${formatMoney(p.amount)}.`,
         'BEGIN:VALARM',
         'TRIGGER:-PT30M',
         'ACTION:DISPLAY',
@@ -3395,6 +3427,21 @@ case 'auto:cartera':
         });
 
       const container = document.getElementById('portfolio-list');
+      if (q) {
+        container.innerHTML = sorted.length
+          ? sorted.map((client) => `
+            <button type="button" data-client-search-result="${escapeHtml(client.id)}" class="col-span-full w-full hud-panel-strong hud-cut-sm px-4 py-3 flex items-center justify-between gap-3 text-left hover:border-violet-400/70 hover:bg-violet-500/10 transition">
+              <span class="font-hud text-base font-bold uppercase tracking-wide">${escapeHtml(client.name)}</span>
+              <span class="font-mono text-[9px] font-bold uppercase text-violet-600 dark:text-violet-400 shrink-0">ABRIR FICHA ↗</span>
+            </button>
+          `).join('')
+          : `<div class="col-span-full p-8 border border-dashed text-center font-mono text-xs" style="border-color: var(--hud-line-strong); color: var(--hud-grey);">NO SE ENCONTRARON CLIENTES.</div>`;
+        container.querySelectorAll('[data-client-search-result]').forEach((button) => {
+          button.addEventListener('click', () => openDossierForClient(button.dataset.clientSearchResult));
+        });
+        return;
+      }
+
       if (sorted.length === 0) {
         container.innerHTML = `<div class="col-span-full p-8 border border-dashed text-center font-mono text-xs" style="border-color: var(--hud-line-strong); color: var(--hud-grey);">SIN CRÉDITOS EN CARTERA (0). IMPORTA UN EXCEL O AGREGA UN CRÉDITO MANUALMENTE.</div>`;
         return;
@@ -4080,7 +4127,7 @@ case 'auto:cartera':
       if (textBox) {
         if (appState.reportFormat === 'daily') {
           textBox.textContent = [
-            `GESTOR JARVIS — ${cutLabel.toUpperCase()}`,
+            `JARVIS GESTOR — ${cutLabel.toUpperCase()}`,
             `Oficina: ${appState.config.oficina} | Gestor: ${appState.config.gestor}`,
             `----------------------------------------`,
             `1. Cobranza Efectiva: ${formatMoney(totCob)}`,
@@ -4814,6 +4861,48 @@ case 'auto:cartera':
       }
     }
 
+    function getManagerDisplayName() {
+      return String(appState.config.managerName || appState.config.gestor || '').trim();
+    }
+
+    function loadManagerIdentityInputs() {
+      const nameInput = document.getElementById('manager-name-input');
+      const codeInput = document.getElementById('manager-code-input');
+      if (nameInput) nameInput.value = String(appState.config.managerName || appState.config.gestor || '');
+      if (codeInput) {
+        const code = String(appState.config.managerCode || '');
+        codeInput.value = /^\d{4}(?:\d{2})?$/.test(code) ? code : '';
+      }
+    }
+
+    function saveManagerIdentity() {
+      const nameInput = document.getElementById('manager-name-input');
+      const codeInput = document.getElementById('manager-code-input');
+      if (!nameInput || !codeInput) return;
+
+      const managerName = nameInput.value.trim();
+      const managerCode = codeInput.value.trim();
+      if (managerName.length > 80) {
+        showToast('EL NOMBRE DEL GESTOR NO PUEDE SUPERAR 80 CARACTERES', 'warning');
+        loadManagerIdentityInputs();
+        return;
+      }
+      if (managerCode && !/^\d{4}(?:\d{2})?$/.test(managerCode)) {
+        showToast('EL CÓDIGO DE GESTOR DEBE TENER 4 O 6 DÍGITOS', 'warning');
+        loadManagerIdentityInputs();
+        codeInput.focus();
+        return;
+      }
+
+      appState.config.managerName = managerName;
+      appState.config.managerCode = managerCode;
+      if (managerName) appState.config.gestor = managerName;
+      saveState();
+      const office = document.getElementById('sidebar-office-label');
+      if (office) office.textContent = `${appState.config.oficina} · ${getManagerDisplayName()}`.toUpperCase();
+      showToast('IDENTIFICACIÓN DEL GESTOR GUARDADA', 'success');
+    }
+
     function saveHybridConfig(e) {
       e.preventDefault();
       appState.config.gestor = document.getElementById('cfg-gestor').value.trim() || DEFAULT_CONFIG.gestor;
@@ -5231,7 +5320,7 @@ case 'auto:cartera':
         clearDeveloperTokenWhileDisabled();
         checkPinLockOnStartup();
         refreshAll();
-        window.setInterval(updateDashboardDate, 60_000);
+        window.setInterval(updateDashboardDate, 1_000);
         updateConnectivityUI();
         runFullSystemAudit();
         previewGithubAsset('manifest.webmanifest');

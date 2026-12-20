@@ -1,4 +1,4 @@
-# GESTOR JARVIS — Terminal Táctica PWA de Cartera y Cobros
+# JARVIS GESTOR
 
 Aplicación Web Progresiva (*Offline-First*) para gestión de cartera en campo, control 180, expedientes tácticos, importación/exportación Excel y sincronización con Google Sheets.
 
